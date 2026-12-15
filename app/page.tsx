@@ -1,92 +1,66 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import CyberNodeNetwork from './components/CyberNodeNetwork'
-import HomeSection from './components/sections/HomeSection'
-import AboutSection from './components/sections/AboutSection'
-import CertificationsSection from './components/sections/CertificationsSection'
-import ProjectsSection from './components/sections/ProjectsSection'
-import ContactSection from './components/sections/ContactSection'
+import { useEffect, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { setCursorLightConfig } from 'metal-fx'
+import LoadingScreen from './components/LoadingScreen'
+import Navbar from './components/Navbar'
+import HeroSection from './components/HeroSection'
+import TechMarquee from './components/TechMarquee'
+import AboutSection from './components/AboutSection'
+import WorkSection from './components/WorkSection'
+import ExperienceSection from './components/ExperienceSection'
+import CredentialsSection from './components/CredentialsSection'
+import StackSection from './components/StackSection'
+import PrinciplesSection from './components/PrinciplesSection'
+import ContactSection from './components/ContactSection'
+import Footer from './components/Footer'
+import FloatingDock from './components/FloatingDock'
+import CommandMenu from './components/CommandMenu'
 
-export type SectionType = 'home' | 'about' | 'certifications' | 'projects' | 'contact' | 'network'
-
-export default function Home() {
-  const [activeSection, setActiveSection] = useState<SectionType>('network')
+export default function HomePage() {
   const [isLoading, setIsLoading] = useState(true)
-
-  const handleSectionChange = (section: SectionType) => {
-    console.log('Changing section to:', section)
-    setActiveSection(section)
-  }
+  const [commandOpen, setCommandOpen] = useState(false)
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 2000)
-    return () => clearTimeout(timer)
+    setCursorLightConfig({ cursor: false })
   }, [])
 
-  const renderSection = () => {
-    console.log('Current active section:', activeSection)
-    switch (activeSection) {
-      case 'home':
-        return <HomeSection onBack={() => handleSectionChange('network')} />
-      case 'about':
-        return <AboutSection onBack={() => handleSectionChange('network')} />
-      case 'certifications':
-        return <CertificationsSection onBack={() => handleSectionChange('network')} />
-      case 'projects':
-        return <ProjectsSection onBack={() => handleSectionChange('network')} />
-      case 'contact':
-        return <ContactSection onBack={() => handleSectionChange('network')} />
-      default:
-        return <CyberNodeNetwork onNodeClick={handleSectionChange} />
-    }
-  }
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-dark flex items-center justify-center">
-        <div className="text-center">
-          <motion.div
-            className="w-20 h-20 border-4 border-neon border-t-transparent rounded-full mx-auto mb-4"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.p
-            className="text-neon font-mono text-lg"
-            animate={{ opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          >
-            INITIALIZING SECURE CONNECTION...
-          </motion.p>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <main className="min-h-screen bg-dark relative">
-      {/* Cyber Background */}
-      <div className="fixed inset-0 z-0">
-        <iframe
-          src="https://cybermap.kaspersky.com/en/widget/dynamic/dark"
-          className="w-full h-full opacity-25 pointer-events-none"
-          style={{ filter: 'hue-rotate(180deg) saturate(1.5) brightness(0.8) blur(0.5px)' }}
-        />
-      </div>
-      
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeSection}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.5 }}
-          className="relative z-10"
-        >
-          {renderSection()}
-        </motion.div>
+    <div className="min-h-screen bg-obsidian text-bone relative">
+      <AnimatePresence>
+        {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
       </AnimatePresence>
-    </main>
+
+      <a
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-bone focus:text-obsidian"
+      >
+        Skip to content
+      </a>
+
+      <Navbar onOpenCommandMenu={() => setCommandOpen(true)} />
+
+      <main>
+        <HeroSection />
+        <TechMarquee />
+        <AboutSection />
+        <WorkSection />
+        <ExperienceSection />
+        <CredentialsSection />
+        <StackSection />
+        <PrinciplesSection />
+        <ContactSection />
+      </main>
+
+      <Footer />
+      <FloatingDock />
+
+      <CommandMenu
+        open={commandOpen}
+        onOpen={() => setCommandOpen(true)}
+        onClose={() => setCommandOpen(false)}
+      />
+    </div>
   )
 }

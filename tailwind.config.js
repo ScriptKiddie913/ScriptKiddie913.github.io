@@ -1,26 +1,30 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
-        'neon': '#00ffd5',
-        'cyber': '#0aff9d',
-        'dark': '#001820',
+        obsidian: '#0b0a09',
+        'obsidian-elevated': '#100e0d',
+        surface: '#151312',
+        'surface-2': '#1c1917',
+        bone: '#ece5db',
+        muted: '#a39a90',
+        dim: '#6f675f',
+        ember: '#e8643a',
+        brass: '#c9a26d',
       },
       fontFamily: {
-        'mono': ['JetBrains Mono', 'monospace'],
-        'display': ['Space Grotesk', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        serif: ['var(--font-serif)', 'Instrument Serif', 'Georgia', 'serif'],
       },
-      animation: {
-        'float': 'float 3s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-      }
+      transitionTimingFunction: {
+        editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
     },
   },
   plugins: [],
