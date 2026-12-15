@@ -12,21 +12,16 @@ export default function AboutSection() {
   return (
     <section id="about" className="py-16 sm:py-22">
       <div className="max-w-[1220px] mx-auto px-5 sm:px-7">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div>
-            <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember mb-2">
-              Profile
-            </div>
-            <h2 className="font-medium text-[clamp(28px,3.6vw,46px)] leading-[1.08] tracking-[-0.03em] text-bone max-w-[760px]">
-              Cybersecurity research, agentic memory, and{' '}
-              <em className="font-serif italic font-normal text-muted">
-                no-human-in-the-loop defense.
-              </em>
-            </h2>
+        <div className="mb-8">
+          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember mb-2">
+            Profile
           </div>
-          <p className="font-mono text-xs text-dim max-w-[340px]">
-            Founder of SoTaNik_AI · Security &amp; AI Intern at Mondee · B.Tech CSE at KIIT
-          </p>
+          <h2 className="font-medium text-[clamp(28px,3.6vw,46px)] leading-[1.08] tracking-[-0.03em] text-bone max-w-[760px]">
+            Cybersecurity research, agentic memory, and{' '}
+            <em className="font-serif italic font-normal text-muted">
+              no-human-in-the-loop defense.
+            </em>
+          </h2>
         </div>
 
         {/* Frosted-glass executive narrative */}
