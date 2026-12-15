@@ -1,41 +1,25 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { ImageGeneration, setFrameRate, setMaxDpr } from 'img-fx'
-
-const WARM_PALETTE = [
-  '#090807',
-  '#19120d',
-  '#3b2112',
-  '#6c3a1d',
-  '#a65c2d',
-  '#d9a04e',
-  '#1c1510',
-]
 
 export default function BackgroundBackdrop() {
-  const [useInteractiveFx, setUseInteractiveFx] = useState(false)
-  const [mobileUnblurred, setMobileUnblurred] = useState(false)
+  const [unblurred, setUnblurred] = useState(false)
+  const [settled, setSettled] = useState(false)
 
   useEffect(() => {
-    setMaxDpr(1)
-    setFrameRate(8)
-
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const desktopMedia = window.matchMedia('(min-width: 768px)')
-
-    const syncMode = () => {
-      setUseInteractiveFx(!reducedMotion && desktopMedia.matches)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) {
+      setUnblurred(true)
+      setSettled(true)
+      return
     }
 
-    syncMode()
-    desktopMedia.addEventListener('change', syncMode)
-
-    const blurTimer = setTimeout(() => setMobileUnblurred(true), 80)
+    const startTimer = setTimeout(() => setUnblurred(true), 60)
+    const settleTimer = setTimeout(() => setSettled(true), 1050)
 
     return () => {
-      clearTimeout(blurTimer)
-      desktopMedia.removeEventListener('change', syncMode)
+      clearTimeout(startTimer)
+      clearTimeout(settleTimer)
     }
   }, [])
 
@@ -44,38 +28,18 @@ export default function BackgroundBackdrop() {
       aria-hidden="true"
       className="fixed inset-0 w-full h-[100dvh] z-0 overflow-hidden pointer-events-none bg-obsidian"
     >
-      {useInteractiveFx ? (
-        <div className="w-full h-full opacity-60">
-          <ImageGeneration
-            preset="sweep-gradient"
-            theme="dark"
-            images={['/bg-wolf-1.jpg', '/bg-wolf-2.jpg']}
-            cardBg="#090807"
-            colors={WARM_PALETTE}
-            strength={0.55}
-            pixelScale={2}
-            autoReveal
-            revealInitialDelay={0.15}
-            revealDelayRange={[2, 3]}
-            revealHoldMs={12000}
-            revealFadeOutMs={900}
-            className="w-full h-full"
-            style={{ width: '100%', height: '100%' }}
-          >
-            <div className="w-full h-full" />
-          </ImageGeneration>
-        </div>
-      ) : (
-        <img
-          src="/bg-wolf-1.jpg"
-          alt=""
-          className={`w-full h-full object-cover object-[72%_center] transition-all duration-1000 ease-out ${
-            mobileUnblurred ? 'blur-0 scale-100 opacity-50' : 'blur-xl scale-105 opacity-25'
-          }`}
-        />
-      )}
+      <img
+        src="/bg-wolf-1.jpg"
+        alt=""
+        decoding="async"
+        className={`w-full h-full object-cover object-[72%_center] md:object-center transition-[opacity,transform,filter] duration-1000 ease-out ${
+          unblurred ? 'opacity-55 scale-100' : 'opacity-20 scale-[1.03]'
+        }`}
+        style={{
+          filter: settled ? 'none' : unblurred ? 'blur(0px)' : 'blur(14px)',
+        }}
+      />
 
-      {/* Atmospheric contrast scrim so typography and frosted glass stay legible */}
       <div
         className="absolute inset-0"
         style={{
