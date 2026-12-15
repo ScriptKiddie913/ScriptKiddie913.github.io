@@ -1,6 +1,7 @@
 'use client'
 
-import { EXPERIENCES } from '../data/portfolio'
+import { EDUCATION, EXPERIENCES } from '../data/portfolio'
+import SpotlightCard from './SpotlightCard'
 
 export default function ExperienceSection() {
   return (
@@ -20,29 +21,29 @@ export default function ExperienceSection() {
           {EXPERIENCES.map((item) => (
             <div
               key={`${item.org}-${item.role}`}
-              className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 lg:gap-10 py-9 border-b border-bone/[0.08]"
+              className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 lg:gap-10 py-8 border-b border-bone/[0.08]"
             >
               <div className="font-mono text-[13px] font-medium text-dim lg:pt-1.5">
                 {item.when}
               </div>
 
               <div>
-                <h3 className="text-[clamp(20px,2vw,26px)] font-medium tracking-[-0.02em] text-bone">
+                <h3 className="text-[clamp(20px,2vw,25px)] font-medium tracking-[-0.02em] text-bone">
                   {item.role}
                 </h3>
                 <div className="text-ember font-medium mt-1">{item.org}</div>
-                {item.certId && (
-                  <div className="font-mono text-[12.5px] text-dim mt-2.5">
-                    Certificate ID: {item.certId}
-                  </div>
+                {item.meta && (
+                  <div className="font-mono text-[12px] text-dim mt-2">{item.meta}</div>
                 )}
-                <p className="mt-4 text-muted max-w-[720px]">{item.summary}</p>
+                {item.summary && (
+                  <p className="mt-3.5 text-muted max-w-[720px]">{item.summary}</p>
+                )}
                 {item.bullets && (
-                  <ul className="mt-4 grid gap-2.5 max-w-[720px]">
+                  <ul className="mt-3.5 grid gap-2 max-w-[720px]">
                     {item.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="relative pl-5.5 pl-6 text-muted text-[15.5px] before:content-[''] before:absolute before:left-0 before:top-[0.7em] before:w-2.5 before:h-px before:bg-ember"
+                        className="relative pl-6 text-muted text-[15.5px] before:content-[''] before:absolute before:left-0 before:top-[0.7em] before:w-2.5 before:h-px before:bg-ember"
                       >
                         {bullet}
                       </li>
@@ -52,6 +53,26 @@ export default function ExperienceSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Education */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 lg:gap-10 items-start">
+          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-dim lg:pt-5">
+            Education
+          </div>
+          <SpotlightCard className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="text-lg font-medium text-bone">{EDUCATION.degree}</h3>
+              <p className="text-ember text-sm font-medium mt-0.5">{EDUCATION.school}</p>
+              <p className="font-mono text-xs text-dim mt-1.5">{EDUCATION.location}</p>
+            </div>
+            <div className="sm:text-right shrink-0">
+              <div className="font-mono text-xs text-muted">{EDUCATION.period}</div>
+              <div className="font-mono text-sm font-medium text-bone mt-1">
+                CGPA {EDUCATION.cgpa}
+              </div>
+            </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

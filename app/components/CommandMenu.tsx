@@ -25,11 +25,11 @@ interface CommandEntry {
 
 const COMMANDS: CommandEntry[] = [
   { group: 'Navigate', label: 'Home', href: '#top', Icon: Home },
-  { group: 'Navigate', label: 'About', href: '#about', Icon: User },
-  { group: 'Navigate', label: 'Work', href: '#work', Icon: Layers },
+  { group: 'Navigate', label: 'Profile', href: '#about', Icon: User },
+  { group: 'Navigate', label: 'Systems', href: '#work', Icon: Layers },
   { group: 'Navigate', label: 'Experience', href: '#experience', Icon: Briefcase },
-  { group: 'Navigate', label: 'Credentials', href: '#credentials', Icon: Award },
   { group: 'Navigate', label: 'Stack', href: '#stack', Icon: Cpu },
+  { group: 'Navigate', label: 'Credentials', href: '#credentials', Icon: Award },
   { group: 'Navigate', label: 'Principles', href: '#principles', Icon: Quote },
   { group: 'Navigate', label: 'Contact', href: '#contact', Icon: Mail },
   {

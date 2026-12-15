@@ -10,8 +10,8 @@ import TechMarquee from './components/TechMarquee'
 import AboutSection from './components/AboutSection'
 import WorkSection from './components/WorkSection'
 import ExperienceSection from './components/ExperienceSection'
-import CredentialsSection from './components/CredentialsSection'
 import StackSection from './components/StackSection'
+import CredentialsSection from './components/CredentialsSection'
 import PrinciplesSection from './components/PrinciplesSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
@@ -47,8 +47,8 @@ export default function HomePage() {
         <AboutSection />
         <WorkSection />
         <ExperienceSection />
-        <CredentialsSection />
         <StackSection />
+        <CredentialsSection />
         <PrinciplesSection />
         <ContactSection />
       </main>

@@ -14,11 +14,11 @@ import {
 
 const DOCK_ITEMS: { id: string; href: string; label: string; Icon: LucideIcon }[] = [
   { id: 'top', href: '#top', label: 'Home', Icon: Home },
-  { id: 'about', href: '#about', label: 'About', Icon: User },
-  { id: 'work', href: '#work', label: 'Work', Icon: Layers },
+  { id: 'about', href: '#about', label: 'Profile', Icon: User },
+  { id: 'work', href: '#work', label: 'Systems', Icon: Layers },
   { id: 'experience', href: '#experience', label: 'Experience', Icon: Briefcase },
-  { id: 'credentials', href: '#credentials', label: 'Credentials', Icon: Award },
   { id: 'stack', href: '#stack', label: 'Stack', Icon: Cpu },
+  { id: 'credentials', href: '#credentials', label: 'Credentials', Icon: Award },
   { id: 'contact', href: '#contact', label: 'Contact', Icon: Mail },
 ]
 

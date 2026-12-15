@@ -16,8 +16,8 @@ export default function Footer() {
               Sagnik Saha
             </MetalText>
             <p className="text-dim text-[13.5px] mt-1.5 max-w-[520px]">
-              Cybersecurity researcher · Bug bounty hunter · OSINT · Founder, SoTaNik_AI.
-              Committed to ethical hacking, responsible disclosure and a safer digital world.
+              Cybersecurity Researcher · AI Systems Engineer · Founder, SoTaNik_AI.
+              Kolkata, India · sagnik@sotanikai.in
             </p>
           </div>
 
@@ -26,10 +26,13 @@ export default function Footer() {
             className="flex gap-5 flex-wrap font-mono text-[13px] font-medium text-muted"
           >
             <a href="#about" className="hover:text-ember transition-colors">
-              About
+              Profile
             </a>
             <a href="#work" className="hover:text-ember transition-colors">
-              Work
+              Systems
+            </a>
+            <a href="#stack" className="hover:text-ember transition-colors">
+              Stack
             </a>
             <a href="#credentials" className="hover:text-ember transition-colors">
               Credentials

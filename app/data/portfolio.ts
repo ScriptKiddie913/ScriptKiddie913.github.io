@@ -1,7 +1,7 @@
 import type { BotAvatarType } from 'bot-avatars'
 import type { OrbState } from 'thinking-orbs'
 
-export interface FocusArea {
+export interface CompetencyArea {
   code: string
   title: string
   items: string[]
@@ -10,11 +10,12 @@ export interface FocusArea {
 export interface ProjectItem {
   id: string
   title: string
+  category: string
   orbState: OrbState
+  featured?: boolean
   status: string
-  hot?: boolean
-  paragraphs: string[]
-  tags: string[]
+  description: string
+  tech: string[]
   link?: {
     href: string
     label: string
@@ -34,46 +35,45 @@ export interface ExperienceItem {
   when: string
   role: string
   org: string
-  certId?: string
-  summary: string
+  meta?: string
+  summary?: string
   bullets?: string[]
 }
 
-export type CredentialCategory = 'all' | 'off' | 'net' | 'blue' | 'res' | 'ai'
-
-export interface CredentialItem {
+export interface CertificationGroup {
   id: string
-  title: string
-  badge?: string
-  issuer: string
-  date: string
-  category: Exclude<CredentialCategory, 'all'>
-  credentialId?: string
+  track: string
+  items: {
+    name: string
+    issuer: string
+    detail?: string
+  }[]
 }
 
-export interface CredentialFilter {
-  key: CredentialCategory
-  label: string
-  count: number
+export interface SkillGroup {
+  title: string
+  items: string[]
 }
 
 export const MARQUEE_TOOLS: string[] = [
-  'Nessus',
   'Burp Suite Pro',
-  'OpenCTI',
-  'Splunk',
-  'Maltego',
-  'LLM Pentest Tools',
-  'TPOT (Honeypot)',
+  'Caido',
+  'Cobalt Strike',
+  'Sliver C2',
+  'Suricata',
+  'eBPF',
+  'Volatility',
+  'YARA',
   'Ghidra',
-  'HexStrike',
+  'IDA Pro',
+  'Elastic Security',
+  'OpenCTI',
+  'LangChain',
+  'Ollama',
+  'vLLM',
   'Python',
-  'Java',
-  'C',
-  'Bash',
-  'SQL',
-  'React',
-  'JavaScript',
+  'Go',
+  'Rust',
 ]
 
 export const CONSOLE_STEPS: {
@@ -83,116 +83,229 @@ export const CONSOLE_STEPS: {
   statusText: string
 }[] = [
   {
-    title: 'Resolve watchlist',
-    detail: 'BreachForums · Nulled · more sources',
+    title: 'Ingest telemetry & feeds',
+    detail: 'Suricata · eBPF · OSQuery · stealer logs',
     orbState: 'connecting',
-    statusText: 'Connecting…',
+    statusText: 'Ingesting…',
   },
   {
-    title: 'Detect domain changes',
-    detail: 'takedown → locate the successor',
+    title: 'Expand dark web scope',
+    detail: 'Tor · dynamic query expansion · IOCs',
     orbState: 'searching',
-    statusText: 'Searching…',
+    statusText: 'Scanning…',
   },
   {
-    title: 'Collect new posts',
-    detail: 'extract leak indicators',
+    title: 'Correlate entities & memory',
+    detail: 'AiBrain graph · Perseus geo-context',
     orbState: 'working',
-    statusText: 'Working…',
+    statusText: 'Correlating…',
   },
   {
-    title: 'Correlate entities',
-    detail: 'match against known intelligence',
+    title: 'Synthesize autonomous defense',
+    detail: 'Apex Fox nftables · Chakravyu containment',
     orbState: 'solving',
-    statusText: 'Solving…',
+    statusText: 'Mitigating…',
   },
   {
-    title: 'Compose brief',
-    detail: 'summary queued for analyst review',
+    title: 'Publish analyst brief',
+    detail: 'Verified evidence & remediation queued',
     orbState: 'composing',
     statusText: 'Composing…',
   },
 ]
 
-export const FOCUS_AREAS: FocusArea[] = [
+export const COMPETENCY_AREAS: CompetencyArea[] = [
   {
     code: 'A',
-    title: 'Offensive security & bug bounty',
+    title: 'Offensive Security & Bug Bounty',
     items: [
-      'Web application & API security testing',
-      'Authentication & authorization bypass',
-      'Business logic flaws & access control issues',
-      'OWASP Top 10 & OWASP API Top 10',
-      'CVE analysis & exploit research',
-      'Responsible disclosure & coordinated reporting',
+      'Web application, API & mobile penetration testing',
+      'Confirmed P1-severity disclosure to NASA',
+      'Red-team C2 engineering, reflective loading & evasion',
+      'CVE analysis, exploit research & responsible disclosure',
     ],
   },
   {
     code: 'B',
-    title: 'Recon, OSINT & dark web intelligence',
+    title: 'Detection, Forensics & Malware',
     items: [
-      'Advanced recon, enumeration & asset discovery',
-      'Username, domain, IP & infrastructure OSINT',
-      'Underground forum monitoring',
-      'Leak analysis & breach intelligence correlation',
-      'Threat actor & campaign tracking',
+      'Self-learning firewall & automated ransomware containment',
+      'Memory forensics, reverse engineering (Volatility, IDA Pro, Ghidra)',
+      'SIEM, YARA, Sigma rules & MITRE ATT&CK alignment',
+      'Honeypot deployment (T-Pot) & stealer-log credential scanning',
     ],
   },
   {
     code: 'C',
-    title: 'AI-driven security research',
+    title: 'AI / LLM Security & Agents',
     items: [
-      'LLM-assisted pentesting & security automation',
-      'Agentic AI for threat monitoring & correlation',
-      'AI-based data structuring & analysis',
-      'Honeypot deployment & attack pattern analysis',
+      'Autonomous no-human-in-the-loop defense pipelines',
+      'Agentic frameworks, LangChain, RAG & local inference (Ollama, vLLM)',
+      'Prompt-injection & LLM red-teaming',
+      'Persistent agent memory graphs & threat correlation',
     ],
   },
   {
     code: 'D',
-    title: 'Threat intelligence & blue team',
+    title: 'Systems & Cloud Infrastructure',
     items: [
-      'MITRE ATT&CK framework',
-      'Threat modeling & adversary emulation',
-      'SIEM analysis & log correlation',
-      'Incident detection & threat contextualization',
+      'Python, Go, Rust, C, SQL, Bash & TypeScript/React',
+      'eBPF, iptables/nftables, Suricata, Zeek & Kafka pipelines',
+      'Docker, Kubernetes, AWS, Terraform & Ansible',
+      'Isolated CTF & exploit lab orchestration (Proxmox, pfSense)',
     ],
   },
 ]
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'osint-hub',
-    title: 'SoTaNik OSINT HUB',
-    orbState: 'connecting',
-    status: 'In development',
-    hot: true,
-    paragraphs: [
-      'An LLM-backed open source intelligence tool built for comprehensive intelligence gathering, data correlation and threat analysis.',
-      'Integrates multiple OSINT sources with AI-driven analysis to support faster, better-grounded decisions.',
+    id: 'apex-fox',
+    title: 'Apex Fox',
+    category: 'Autonomous Defense',
+    orbState: 'solving',
+    featured: true,
+    status: 'Active',
+    description:
+      'Self-learning, no-human-in-the-loop LLM firewall that autonomously detects and mitigates network threats in real time, eliminating reliance on static rule sets.',
+    tech: [
+      'Python',
+      'LLM Agents',
+      'LangChain',
+      'Ollama',
+      'Suricata',
+      'iptables/nftables',
+      'eBPF',
+      'Zeek',
+      'Scapy',
+      'Redis',
+      'Docker',
+      'Kubernetes',
+      'Prometheus',
+      'Grafana',
     ],
-    tags: ['Python', 'LLM', 'OSINT', 'AI/ML'],
   },
   {
-    id: 'forum-monitor',
-    title: 'Agentic AI Forum Monitor',
-    orbState: 'searching',
-    status: 'Live',
-    paragraphs: [
-      'An autonomous system that continuously monitors underground forums — BreachForums, Nulled and others — for data leaks and security threats.',
-      'Adapts automatically when domains change and delivers real-time threat intelligence.',
+    id: 'chakravyu',
+    title: 'Chakravyu',
+    category: 'Endpoint & DFIR',
+    orbState: 'working',
+    featured: true,
+    status: 'Active',
+    description:
+      'Ransomware monitoring hub providing real-time detection, behavioral analysis, and automated containment of ransomware activity across monitored endpoints.',
+    tech: [
+      'Python',
+      'YARA',
+      'Sigma Rules',
+      'Elastic Stack',
+      'Volatility',
+      'Sysmon',
+      'OSQuery',
+      'Kafka',
+      'Redis',
+      'PostgreSQL',
+      'Docker',
+      'Kubernetes',
+      'Grafana',
     ],
-    tags: ['Python', 'AI agents', 'Dark web', 'Threat intel'],
+  },
+  {
+    id: 'aibrain',
+    title: 'AiBrain',
+    category: 'Agentic Memory',
+    orbState: 'connecting',
+    status: 'Active',
+    description:
+      'Persistent cognitive memory, semantic knowledge graph, and cross-agent coordination platform for autonomous AI workflows — enabling grounded recall, causal impact analysis, and multi-agent handoffs.',
+    tech: ['Python', 'LLM Agents', 'Knowledge Graph', 'RAG', 'Vector Search', 'MCP'],
+  },
+  {
+    id: 'perseus',
+    title: 'Perseus',
+    category: 'Geospatial Intel',
+    orbState: 'searching',
+    status: 'Active',
+    description:
+      'AI-powered geospatial intelligence platform for proactive defense, mapping real-time vessel, aircraft, and news-derived threats and correlating them against historical patterns.',
+    tech: [
+      'Python',
+      'AI/ML Correlation',
+      'GeoPandas',
+      'PostGIS',
+      'Kafka',
+      'Elasticsearch',
+      'React',
+      'Mapbox/Leaflet.js',
+      'Docker',
+      'Kubernetes',
+      'Redis',
+      'PostgreSQL',
+    ],
+  },
+  {
+    id: 'darkagent',
+    title: 'DarkAgent',
+    category: 'Dark Web OSINT',
+    orbState: 'searching',
+    status: 'Active',
+    description:
+      'LLM-assisted dark web scraping and OSINT system that dynamically expands search scope from arbitrary user queries and extracts indicators of compromise (IOCs) via integrated tooling.',
+    tech: [
+      'Python',
+      'LangChain',
+      'Ollama',
+      'Tor',
+      'Selenium',
+      'Scrapy',
+      'BeautifulSoup',
+      'PostgreSQL',
+      'Redis',
+      'Elasticsearch',
+      'Proxy Rotation',
+    ],
+  },
+  {
+    id: 'iliad',
+    title: 'Iliad',
+    category: 'Red-Team C2',
+    orbState: 'working',
+    status: 'Research',
+    description:
+      'Custom command-and-control (C2) framework built for red-team operations, featuring encrypted operator-implant communication and a modular payload architecture.',
+    tech: [
+      'Go',
+      'TLS/mTLS',
+      'Protocol Buffers',
+      'gRPC',
+      'AES-256 / ChaCha20',
+      'SQLite',
+      'Docker',
+      'Reflective DLL Loading',
+      'Process Injection',
+      'Malleable Profiles',
+    ],
   },
   {
     id: 'security-labs',
-    title: 'SoTaNik Security Labs',
-    orbState: 'solving',
+    title: 'SoTaNik_AI Security Labs',
+    category: 'CTF & Range',
+    orbState: 'composing',
     status: 'Live',
-    paragraphs: [
-      'A professional CTF platform and security training environment with advanced challenges across web exploitation, cryptography, forensics, reverse engineering and penetration testing methodology.',
+    description:
+      'Hands-on security research and CTF lab environment for testing exploits, tooling, and offensive techniques in isolated, reproducible environments.',
+    tech: [
+      'Docker',
+      'Linux',
+      'Kubernetes',
+      'Vagrant',
+      'VirtualBox',
+      'Proxmox',
+      'Terraform',
+      'Ansible',
+      'Nginx',
+      'OpenVPN',
+      'pfSense',
     ],
-    tags: ['CTF platform', 'Security training', 'Labs'],
     link: {
       href: 'https://labs.sotanikai.in',
       label: 'Access the labs',
@@ -202,322 +315,270 @@ export const PROJECTS: ProjectItem[] = [
 
 export const AGENT_ROSTER: AgentBot[] = [
   {
-    id: 'recon-ghost',
-    name: 'Shadow Scout',
-    type: 'ghost',
-    role: 'Dark Web Recon',
-    task: 'Tracks forum domain rotations and onion mirrors.',
-    color: '#ece5db',
-  },
-  {
-    id: 'triage-mech',
-    name: 'Exploit Triage',
+    id: 'apex-fox-bot',
+    name: 'Apex Fox',
     type: 'mech',
-    role: 'Vulnerability Scorer',
-    task: 'Prioritizes high-severity findings from raw scan feeds.',
+    role: 'Autonomous Firewall',
+    task: 'Synthesizes eBPF and nftables rules in real time.',
     color: '#e8643a',
   },
   {
-    id: 'osint-clover',
-    name: 'Entity Weaver',
+    id: 'darkagent-bot',
+    name: 'DarkAgent',
+    type: 'ghost',
+    role: 'Dark Web Recon',
+    task: 'Expands Tor queries and extracts verified IOCs.',
+    color: '#ece5db',
+  },
+  {
+    id: 'aibrain-bot',
+    name: 'AiBrain',
     type: 'clover',
-    role: 'OSINT Correlator',
-    task: 'Cross-links handles, domains, and infrastructure clues.',
+    role: 'Cognitive Graph',
+    task: 'Links causal memory and coordinates agent state.',
     color: '#c9a26d',
   },
   {
-    id: 'malware-star',
-    name: 'Binary Analyst',
+    id: 'perseus-bot',
+    name: 'Perseus',
     type: 'star',
-    role: 'Reverse Triage',
-    task: 'Extracts IOCs and payload signatures for review.',
+    role: 'Geospatial Intel',
+    task: 'Correlates live vessel, aircraft, and threat feeds.',
     color: '#d47952',
   },
   {
-    id: 'intel-hexagon',
-    name: 'Threat Mapper',
+    id: 'chakravyu-bot',
+    name: 'Chakravyu',
     type: 'hexagon',
-    role: 'ATT&CK Alignment',
-    task: 'Maps observed TTPs onto MITRE ATT&CK matrices.',
+    role: 'Ransomware Containment',
+    task: 'Isolates anomalous endpoint encryption behavior.',
     color: '#b8aea2',
   },
   {
-    id: 'honeypot-flower',
-    name: 'Trap Watcher',
-    type: 'flower',
-    role: 'Honeypot Telemetry',
-    task: 'Monitors TPOT sensors for emergent brute-force patterns.',
-    color: '#a86448',
+    id: 'iliad-bot',
+    name: 'Iliad',
+    type: 'square',
+    role: 'Adversary Emulation',
+    task: 'Exercises mTLS C2 channels and detection resilience.',
+    color: '#8c8278',
   },
   {
-    id: 'api-circle',
-    name: 'Endpoint Prober',
+    id: 'credscan-bot',
+    name: 'CredScan',
     type: 'circle',
-    role: 'API Fuzzing',
-    task: 'Audits auth boundaries and object-level access controls.',
+    role: 'Stealer-Log Triage',
+    task: 'Flags exposed credentials from stealer-log streams.',
     color: '#d9b88f',
   },
   {
-    id: 'brief-square',
-    name: 'Brief Composer',
-    type: 'square',
-    role: 'Analyst Reporting',
-    task: 'Synthesizes verified intelligence into concise briefs.',
-    color: '#8c8278',
+    id: 'honeypot-bot',
+    name: 'Lab Sentinel',
+    type: 'flower',
+    role: 'Range Telemetry',
+    task: 'Captures exploit attempts across isolated T-Pot nodes.',
+    color: '#a86448',
   },
 ]
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    when: '2024 — Present',
-    role: 'Founder & Lead Developer',
-    org: 'SoTaNik_AI',
-    summary: 'Founded and leading development of security and OSINT tooling:',
+    when: 'Current',
+    role: 'Security and AI Intern',
+    org: 'Mondee',
     bullets: [
-      'Agentic AI system monitoring BreachForums, Nulled and other underground forums for data leaks',
-      'Automated domain tracking that adapts when forums shut down',
-      'Building SoTaNik OSINT HUB — an LLM-backed OSINT platform (in development)',
-      'AI-driven threat intelligence correlation and analysis',
+      'Designing and developing a self-learning, no-human-in-the-loop firewall system for automated threat mitigation.',
+      'Building an automated credential-scanning pipeline that identifies exposed credentials from stealer-log data.',
+    ],
+  },
+  {
+    when: '2024 — Present',
+    role: 'Founder & Lead Researcher',
+    org: 'SoTaNik_AI',
+    summary:
+      'Independent security research practice building local-first, privacy-preserving security, autonomous pentest, and OSINT tooling:',
+    bullets: [
+      'Engineered AiBrain, Perseus, DarkAgent, and SoTaNik_AI Security Labs for intelligence correlation and offensive testing.',
+      'Built agentic penetration-testing and dark web reconnaissance workflows containerized with Docker.',
     ],
   },
   {
     when: 'Ongoing',
-    role: 'Freelance Bug Bounty Hunter',
-    org: 'ComOlho & various platforms',
-    summary:
-      'Active across paid and unpaid bug bounty programs, discovering and responsibly disclosing vulnerabilities. Multiple acknowledgments and rewards for critical findings.',
+    role: 'Bug Bounty Hunter',
+    org: 'ComOlho (Freelance)',
+    bullets: [
+      'Conducted freelance and program-based vulnerability research across multiple paid and unpaid engagements.',
+      'Reported a valid P1-severity vulnerability to NASA through responsible disclosure.',
+    ],
   },
   {
-    when: 'Ongoing',
-    role: 'CTF Participant & Organizer',
-    org: 'picoCTF · HackTheBox · Defcon · SCPCTF',
-    summary:
-      'Active in major CTF competitions and host of SCPCTF, a self-run sponsored event (January 2026). Focus on web exploitation, cryptography, forensics and reverse engineering.',
+    when: '2025 — 2026',
+    role: 'CTF Competitor & Organizer',
+    org: 'picoCTF · HackTheBox · DEF CON · SCPCTF · IMFCTF',
+    bullets: [
+      'Competed in Capture The Flag competitions hosted by picoCTF, HackTheBox, DEF CON, and other organizers.',
+      'Independently designed, sponsored, and hosted two CTF competitions: SCPCTF (2026) and IMFCTF (2025).',
+    ],
   },
   {
-    when: '1 month',
+    when: '1 Month',
     role: 'Security Analyst Intern',
     org: 'Shadowfox',
-    certId: 'SF10VIP03',
+    meta: 'Certificate ID: SF10VIP03',
     summary:
-      'Intensive internship covering threat analysis, vulnerability assessment and security operations — hands-on identification of vulnerabilities and implementation of defensive measures.',
+      'Completed a security analyst internship focused on applied offensive and defensive security assessment.',
   },
 ]
 
-export const CREDENTIAL_FILTERS: CredentialFilter[] = [
-  { key: 'all', label: 'All', count: 17 },
-  { key: 'off', label: 'Offensive', count: 4 },
-  { key: 'net', label: 'Network', count: 6 },
-  { key: 'blue', label: 'Blue team & DFIR', count: 3 },
-  { key: 'res', label: 'Research', count: 2 },
-  { key: 'ai', label: 'AI & Cloud', count: 2 },
-]
+export const EDUCATION = {
+  degree: 'B.Tech, Computer Science and Engineering',
+  school: 'Kalinga Institute of Industrial Technology (KIIT)',
+  location: 'Bhubaneswar, Odisha, India',
+  period: 'Aug 2024 — Present',
+  cgpa: '8.95',
+}
 
-export const CREDENTIALS: CredentialItem[] = [
+export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'cjmap',
-    title: 'Certified Junior Mobile App Pen Tester 2.0',
-    badge: 'CJMAP 2.0',
-    issuer: 'Sturtle Security Pvt Ltd.',
-    date: 'Dec 2025',
-    category: 'off',
-    credentialId: 'STURSEC/2024/CJMAP2/001',
+    title: 'Offensive Security',
+    items: [
+      'Burp Suite Pro',
+      'Caido',
+      'Cobalt Strike',
+      'Sliver C2',
+      'Metasploit',
+      'Impacket',
+      'BloodHound',
+      'Nuclei',
+      'HexStrike',
+      'Ghidra',
+    ],
   },
   {
-    id: 'jwpt',
-    title: 'Junior Web Penetration Tester (JWPT)',
-    issuer: 'HackersDaddy',
-    date: '2025',
-    category: 'off',
-    credentialId: 'JWPT2K25B5405',
+    title: 'Detection & Threat Intel',
+    items: [
+      'Microsoft Sentinel',
+      'Splunk',
+      'Elastic Security',
+      'CrowdStrike Falcon',
+      'OpenCTI',
+      'MISP',
+      'Maltego',
+      'SOCRadar',
+      'MITRE ATT&CK Navigator',
+    ],
   },
   {
-    id: 'cap',
-    title: 'Certified AppSec Practitioner (CAP)',
-    badge: 'With merit',
-    issuer: 'The SecOps Group · PentestingExams.com',
-    date: 'Sep 2024',
-    category: 'off',
-    credentialId: '9092500',
+    title: 'Forensics & Malware Analysis',
+    items: [
+      'Volatility',
+      'YARA',
+      'IDA Pro',
+      'x64dbg',
+      'Autopsy',
+      'T-Pot (Honeypot)',
+      'Wireshark',
+    ],
   },
   {
-    id: 'ceh-cisco',
-    title: 'Ethical Hacker',
-    issuer: 'Cisco',
-    date: 'Certified',
-    category: 'off',
+    title: 'AI / LLM Security & Engineering',
+    items: [
+      'Agentic Automation Frameworks',
+      'LangChain',
+      'RAG Pipelines',
+      'Vector Databases',
+      'Ollama',
+      'vLLM',
+      'Prompt-Injection & LLM Red-Teaming',
+    ],
   },
   {
-    id: 'cnsp',
-    title: 'Certified Network Security Practitioner (CNSP)',
-    badge: 'With merit',
-    issuer: 'The SecOps Group · PentestingExams.com',
-    date: 'Jan 2025',
-    category: 'net',
-    credentialId: '9584055',
+    title: 'Cloud & Infrastructure',
+    items: ['Docker', 'Kubernetes', 'AWS', 'Linux Administration', 'CI/CD'],
   },
   {
-    id: 'olsa',
-    title: 'Legacy-System Security Associate',
-    badge: 'OLSA',
-    issuer: 'OPSWAT Academy',
-    date: 'Dec 2025',
-    category: 'net',
-    credentialId: 'fEqaeI1-cw',
-  },
-  {
-    id: 'ossa',
-    title: 'Secure Storage Associate',
-    badge: 'OSSA',
-    issuer: 'OPSWAT Academy',
-    date: 'Dec 2025',
-    category: 'net',
-    credentialId: 'Rm0In6XDuQ',
-  },
-  {
-    id: 'owpa',
-    title: 'Web-Traffic Protection Associate',
-    badge: 'OWPA',
-    issuer: 'OPSWAT Academy',
-    date: 'Dec 2025',
-    category: 'net',
-    credentialId: 'Ucc9lLmmew',
-  },
-  {
-    id: 'onsa',
-    title: 'Network Security Associate',
-    badge: 'ONSA',
-    issuer: 'OPSWAT Academy',
-    date: 'Nov 2025',
-    category: 'net',
-    credentialId: 'cw4bjypADQ',
-  },
-  {
-    id: 'oesa',
-    title: 'Email Security Associate',
-    badge: 'OESA',
-    issuer: 'OPSWAT Academy',
-    date: 'Oct 2025',
-    category: 'net',
-    credentialId: 'L_7vwJeZuA',
-  },
-  {
-    id: 'btja',
-    title: 'Blue Team Junior Analyst (BTJA)',
-    issuer: 'Security Blue Team',
-    date: 'Jul 2024',
-    category: 'blue',
-    credentialId: '437075840',
-  },
-  {
-    id: 'cysa',
-    title: 'CompTIA Cybersecurity Analyst+: Digital Forensics',
-    issuer: 'CompTIA',
-    date: 'Certified',
-    category: 'blue',
-  },
-  {
-    id: 'iso27001',
-    title: 'ISO/IEC 27001:2022 Information Security Associate',
-    issuer: 'Skillfront',
-    date: 'Certified',
-    category: 'blue',
-    credentialId: '95156658792412',
-  },
-  {
-    id: 'comolho',
-    title: 'ComOlho Bug Bounty',
-    badge: 'Researcher',
-    issuer: 'ComOlho Bug Bounty',
-    date: 'Dec 2024',
-    category: 'res',
-  },
-  {
-    id: 'dsgroup',
-    title: 'DS Group Certificate Research Program',
-    badge: 'Researcher',
-    issuer: 'DS Group',
-    date: 'Dec 2024',
-    category: 'res',
-  },
-  {
-    id: 'databricks',
-    title: 'Academy Accreditation — Generative AI Fundamentals',
-    issuer: 'Databricks',
-    date: 'Sep 2024',
-    category: 'ai',
-    credentialId: '116710928',
-  },
-  {
-    id: 'oracle',
-    title: 'Oracle Certified Foundation Associate',
-    issuer: 'Oracle',
-    date: '2025',
-    category: 'ai',
+    title: 'Programming & Spoken',
+    items: [
+      'Python',
+      'Go',
+      'Rust',
+      'SQL',
+      'Bash',
+      'JavaScript / TypeScript',
+      'Java',
+      'React',
+      'English · Hindi · Bengali',
+    ],
   },
 ]
 
-export const SECURITY_TOOLS = [
-  'Nessus',
-  'Burp Suite Pro',
-  'OpenCTI',
-  'Splunk',
-  'Maltego',
-  'LLM Pentest Tools',
-  'TPOT (Honeypot)',
-  'Ghidra',
-  'HexStrike',
-]
-
-export const PROGRAMMING_STACK = [
-  'Python',
-  'Java',
-  'C',
-  'Bash',
-  'SQL',
-  'React',
-  'JavaScript',
-]
-
-export const SPOKEN_LANGUAGES = [
-  { name: 'English', level: 'Advanced' },
-  { name: 'Hindi', level: 'Advanced' },
-  { name: 'Bengali', level: 'Advanced' },
-  { name: 'Russian', level: 'Low-key' },
-]
-
-export const ADDITIONAL_TECH = [
-  'Windows Terminal',
-  'PHP',
-  'Cloudflare',
-  'Firebase',
-  'Vercel',
-  'Netlify',
-  'WordPress',
-  'Vite',
-  'Tailwind',
-  'Streamlit',
-  'React Query',
-  'React Native',
-  'Next.js',
-  'Node.js',
-  'Apache',
-  'Nginx',
-  'Postgres',
-  'Supabase',
-  'Canva',
-  'Figma',
-  'Pandas',
-  'TensorFlow',
-  'GitLab',
-  'GitHub',
-  'GitHub Actions',
-  'GitLab CI',
-  'OpenAPI',
-  'Raspberry Pi',
-  'Tampermonkey',
-  'Tor',
-  'WireGuard',
+export const CERTIFICATION_GROUPS: CertificationGroup[] = [
+  {
+    id: 'offensive',
+    track: 'Offensive & AppSec',
+    items: [
+      {
+        name: 'CNSP — Network Security Practitioner (Merit)',
+        issuer: 'The SecOps Group',
+        detail: 'ID: 10757209',
+      },
+      {
+        name: 'C-JMAP v2.0 — Junior Mobile App Pen Tester',
+        issuer: 'Sturtles Limited',
+        detail: 'STURSEC/2024/CJMAP2/001',
+      },
+      {
+        name: 'JWPT — Junior Web Penetration Tester',
+        issuer: 'HackersDaddy',
+        detail: 'JWPT2K25B5405',
+      },
+      {
+        name: 'Ethical Hacker',
+        issuer: 'Cisco',
+      },
+    ],
+  },
+  {
+    id: 'opswat',
+    track: 'OPSWAT Academy (5x)',
+    items: [
+      { name: 'OESA', issuer: 'Email Security Associate' },
+      { name: 'ONSA', issuer: 'Network Security Associate' },
+      { name: 'OSSA', issuer: 'Storage Security Associate' },
+      { name: 'OLSA', issuer: 'Legacy Systems Associate' },
+      { name: 'OWPA', issuer: 'Web Traffic Associate' },
+    ],
+  },
+  {
+    id: 'defensive',
+    track: 'Blue Team, DFIR & Governance',
+    items: [
+      {
+        name: 'CySA+ Digital Forensics',
+        issuer: 'CompTIA',
+      },
+      {
+        name: 'Blue Team Junior Analyst (BTJA)',
+        issuer: 'Security Blue Team',
+        detail: 'ID: 437075840',
+      },
+      {
+        name: 'ISO/IEC 27001:2022 Information Security Associate',
+        issuer: 'Skillfront',
+        detail: 'ID: 95156658792412',
+      },
+    ],
+  },
+  {
+    id: 'cloud',
+    track: 'Cloud & Foundations',
+    items: [
+      {
+        name: 'Oracle Certified Foundations Associate',
+        issuer: 'Oracle',
+        detail: '2025',
+      },
+    ],
+  },
 ]
 
 export const PRINCIPLES = [
@@ -539,6 +600,11 @@ export const PRINCIPLES = [
 ]
 
 export const SOCIAL_LINKS = [
+  {
+    name: 'Email',
+    handle: 'sagnik@sotanikai.in',
+    href: 'mailto:sagnik@sotanikai.in',
+  },
   {
     name: 'GitHub',
     handle: 'ScriptKiddie913',

@@ -24,9 +24,8 @@ function RollingNumber({ value, suffix = '' }: { value: string; suffix?: string 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          const timer = setTimeout(() => setTriggered(true), 250)
+          setTriggered(true)
           observer.disconnect()
-          return () => clearTimeout(timer)
         }
       },
       { threshold: 0.5 }
@@ -76,7 +75,6 @@ export default function HeroSection() {
   const [completedAll, setCompletedAll] = useState(false)
   const [consoleVisible, setConsoleVisible] = useState(true)
 
-  // Reactive warm-bone dot field (no mesh lines, no cyan)
   useEffect(() => {
     const canvas = fieldCanvasRef.current
     const host = heroSectionRef.current
@@ -151,6 +149,10 @@ export default function HeroSection() {
       if (!raf) raf = requestAnimationFrame(draw)
     }
 
+    const onResize = () => {
+      resize()
+      kick()
+    }
     const onPointerMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect()
       mx = e.clientX - rect.left
@@ -159,11 +161,6 @@ export default function HeroSection() {
     const onPointerLeave = () => {
       mx = -999
       my = -999
-    }
-
-    const onResize = () => {
-      resize()
-      kick()
     }
 
     resize()
@@ -190,7 +187,6 @@ export default function HeroSection() {
     }
   }, [])
 
-  // Observe console visibility
   useEffect(() => {
     const el = consoleRef.current
     if (!el) return
@@ -202,7 +198,6 @@ export default function HeroSection() {
     return () => io.disconnect()
   }, [])
 
-  // Agent pipeline cycle
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setActiveStep(CONSOLE_STEPS.length)
@@ -272,21 +267,22 @@ export default function HeroSection() {
           <div>
             <div className="inline-flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.08em] uppercase text-muted mb-7">
               <span className="w-7 h-px bg-ember" />
-              <span>Sagnik Saha · disavowed913</span>
+              <span>Sagnik Saha · disavowed913 · Kolkata, India</span>
             </div>
 
-            <h1 className="font-medium text-[clamp(38px,5.1vw,74px)] leading-[1.03] tracking-[-0.035em] text-bone">
-              Offensive security research,{' '}
+            <h1 className="font-medium text-[clamp(38px,5.1vw,72px)] leading-[1.03] tracking-[-0.035em] text-bone">
+              Offensive security &amp; AI systems,{' '}
               <em className="font-serif italic font-normal text-ember tracking-[-0.01em]">
-                amplified by agents.
+                built to adapt.
               </em>
             </h1>
 
-            <p className="mt-7 max-w-[560px] text-[18px] leading-[1.65] text-muted">
-              Cybersecurity researcher, bug bounty hunter and OSINT specialist. Founder of{' '}
-              <strong className="text-bone font-medium">SoTaNik_AI</strong> — building agentic
-              systems that monitor underground forums for leaks, correlate intelligence, and adapt
-              when infrastructure moves.
+            <p className="mt-7 max-w-[580px] text-[18px] leading-[1.65] text-muted">
+              Cybersecurity researcher, AI systems engineer, and founder of{' '}
+              <strong className="text-bone font-medium">SoTaNik_AI</strong>. Designing
+              local-first security tooling, autonomous defense systems, and threat intelligence
+              platforms — backed by a{' '}
+              <strong className="text-bone font-medium">confirmed P1 disclosure to NASA</strong>.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 mt-9">
@@ -312,7 +308,7 @@ export default function HeroSection() {
                 href="#work"
                 className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-[12px] font-medium text-[15px] border border-bone/[0.16] text-bone hover:border-bone/40 hover:bg-bone/[0.04] transition-colors"
               >
-                View work
+                Explore systems
               </a>
 
               <a
@@ -328,21 +324,23 @@ export default function HeroSection() {
 
             <div className="flex flex-wrap gap-8 sm:gap-11 mt-14 pt-7 border-t border-bone/[0.08]">
               <div>
-                <RollingNumber value="17" suffix="+" />
+                <RollingNumber value="7" />
                 <span className="block mt-2 font-mono text-xs font-medium text-dim tracking-[0.06em] uppercase">
-                  Certifications
+                  Security &amp; AI systems
                 </span>
               </div>
               <div>
-                <RollingNumber value="5" suffix="+" />
+                <RollingNumber value="13" />
                 <span className="block mt-2 font-mono text-xs font-medium text-dim tracking-[0.06em] uppercase">
-                  Years in security
+                  Verified credentials
                 </span>
               </div>
               <div>
-                <RollingNumber value="50" suffix="+" />
+                <div className="font-sans font-medium text-[32px] sm:text-[40px] leading-none tracking-[-0.03em] text-ember">
+                  P1
+                </div>
                 <span className="block mt-2 font-mono text-xs font-medium text-dim tracking-[0.06em] uppercase">
-                  Security findings
+                  NASA disclosure
                 </span>
               </div>
             </div>
@@ -358,7 +356,7 @@ export default function HeroSection() {
           >
             <aside
               ref={consoleRef}
-              aria-label="Illustrative agent pipeline"
+              aria-label="Autonomous defense pipeline"
               className="relative rounded-[20px] border border-bone/[0.16] bg-gradient-to-b from-surface-2/90 to-obsidian-elevated/95 backdrop-blur-lg shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)] overflow-hidden"
             >
               <div className="flex items-center gap-3.5 px-4 py-4 border-b border-bone/[0.08]">
@@ -367,11 +365,11 @@ export default function HeroSection() {
                   size={32}
                   theme="dark"
                   color="#e8643a"
-                  aria-label="Agent pipeline state"
+                  aria-label="Pipeline orb indicator"
                 />
                 <div className="flex-1 min-w-0">
                   <b className="block font-medium text-[15px] tracking-tight text-bone">
-                    forum-monitor
+                    sotanik-pipeline
                   </b>
                   <small
                     aria-live="polite"
@@ -429,7 +427,7 @@ export default function HeroSection() {
               </ol>
 
               <div className="flex justify-between gap-3 px-4 py-3 border-t border-bone/[0.08] font-mono text-[11.5px] text-dim">
-                <span>illustrative pipeline</span>
+                <span>local-first architecture</span>
                 <span>autonomous · self-adapting</span>
               </div>
             </aside>
