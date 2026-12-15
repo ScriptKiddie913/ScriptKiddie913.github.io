@@ -13,7 +13,7 @@ export interface CompetencyArea {
 export interface ProjectItem {
   id: string
   title: string
-  category: 'Defense' | 'Ontology' | 'Intelligence' | 'Red-Team' | 'Range'
+  category: 'Defense' | 'Memory & AI' | 'Intelligence' | 'Red-Team' | 'Range'
   orbState: OrbState
   status: string
   description: string
@@ -59,44 +59,23 @@ export interface SkillGroup {
 }
 
 export const MARQUEE_TOOLS: string[] = [
-  'eBPF',
-  'Suricata',
-  'Zeek',
-  'Volatility',
-  'IDA Pro',
-  'Ghidra',
-  'Sliver C2',
-  'Cobalt Strike',
-  'Caido',
-  'Burp Suite Pro',
-  'BloodHound',
-  'YARA',
-  'Sigma Rules',
-  'Elastic Security',
-  'Microsoft Sentinel',
-  'CrowdStrike Falcon',
-  'OpenCTI',
-  'MISP',
-  'MITRE ATT&CK',
-  'Ollama',
-  'vLLM',
-  'LangChain',
-  'Ontologies & Causal Graphs',
-  'GeoPandas',
-  'PostGIS',
-  'Apache Kafka',
+  'NASA',
+  'UrbanClap',
+  'Blaze Muscles',
+  'Mondee',
+  'Miraee',
 ]
 
 export const COMPETENCY_AREAS: CompetencyArea[] = [
   {
-    id: 'ontologies',
-    title: 'Ontologies & Agentic Systems',
+    id: 'agentic-memory',
+    title: 'Agentic Systems & Memory',
     summary:
       'Persistent knowledge graphs, causal dependency tracking, and multi-agent architectures engineered for deterministic autonomous security workflows.',
     botType: 'clover',
     botColor: '#d9a04e',
     items: [
-      'Typed security ontologies, causal graphs & persistent agent memory',
+      'Typed knowledge graphs, causal links & persistent agent memory',
       'Autonomous no-human-in-the-loop defense & mitigation loops',
       'Multi-agent orchestration across detection, forensics & OSINT',
       'Local-first LLM inference & adversarial prompt red-teaming',
@@ -218,14 +197,14 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'aibrain',
     title: 'AiBrain',
-    category: 'Ontology',
+    category: 'Memory & AI',
     orbState: 'connecting',
     status: 'Live',
     description:
       'Persistent cognitive memory, semantic ontology graph, and cross-agent coordination platform — enabling grounded recall, causal impact analysis, and shared state across autonomous agents.',
     architecture:
-      'Typed entity ontology, temporal memory graph, semantic + lexical hybrid retrieval, and cross-agent handoff protocol.',
-    tech: ['Ontology Graph', 'Causal Memory', 'RAG', 'Vector Search', 'Multi-Agent Sync'],
+      'Temporal knowledge graph, causal dependency tracking, hybrid semantic + lexical retrieval, and cross-agent handoff protocol.',
+    tech: ['Knowledge Graph', 'Causal Memory', 'RAG', 'Vector Search', 'Multi-Agent Sync'],
     link: {
       href: 'https://aibrain.disavowed913.in/',
       label: 'aibrain.disavowed913.in',
@@ -371,9 +350,9 @@ export const EXPERIENCES: ExperienceItem[] = [
     role: 'Founder & Lead Researcher',
     org: 'SoTaNik_AI',
     summary:
-      'Independent security research practice engineering local-first, privacy-preserving agentic systems, ontology-driven memory platforms, and autonomous defense tooling:',
+      'Independent security research practice engineering local-first, privacy-preserving agentic systems, persistent memory graphs, and autonomous defense tooling:',
     bullets: [
-      'Architected Chakravyu, Apex Fox, AiBrain, Perseus, DarkAgent, and Iliad for autonomous defense, ontology correlation, and adversary emulation.',
+      'Architected Chakravyu, Apex Fox, AiBrain, Perseus, DarkAgent, and Iliad for autonomous defense, threat correlation, and adversary emulation.',
       'Built agentic penetration-testing and dark web reconnaissance workflows designed to operate without human-in-the-loop bottlenecks.',
     ],
   },
@@ -401,7 +380,6 @@ export const EDUCATION = {
   school: 'Kalinga Institute of Industrial Technology (KIIT)',
   location: 'Bhubaneswar, Odisha, India',
   period: 'Aug 2024 — Present',
-  cgpa: '8.95',
 }
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -447,10 +425,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    title: 'AI / LLM Security & Ontologies',
+    title: 'AI / LLM Security & Engineering',
     items: [
       'Agentic Automation Frameworks',
-      'Ontologies & Knowledge Graphs',
+      'Knowledge Graphs & Causal Memory',
       'LangChain',
       'RAG Pipelines',
       'Vector Databases',
@@ -464,7 +442,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: ['Docker', 'Kubernetes', 'AWS', 'Linux Administration', 'CI/CD'],
   },
   {
-    title: 'Languages & Spoken',
+    title: 'Programming Languages',
     items: [
       'Python',
       'Go',
@@ -473,7 +451,6 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Bash',
       'TypeScript',
       'Java',
-      'English · Hindi · Bengali',
     ],
   },
 ]

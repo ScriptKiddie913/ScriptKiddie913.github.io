@@ -29,7 +29,7 @@ export default function CredentialsSection() {
                   {group.items.map((item) => (
                     <li
                       key={item.name}
-                      className="flex items-baseline justify-between gap-4 text-sm"
+                      className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 text-sm"
                     >
                       <div>
                         <span className="font-medium text-bone">{item.name}</span>
@@ -57,7 +57,7 @@ export default function CredentialsSection() {
                   {group.items.map((item) => (
                     <li
                       key={item.name}
-                      className="flex items-baseline justify-between gap-4 text-sm"
+                      className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 text-sm"
                     >
                       <div>
                         <span className="font-medium text-bone">{item.name}</span>

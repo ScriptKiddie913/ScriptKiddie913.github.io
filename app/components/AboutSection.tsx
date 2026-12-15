@@ -18,7 +18,7 @@ export default function AboutSection() {
               Profile
             </div>
             <h2 className="font-medium text-[clamp(28px,3.6vw,46px)] leading-[1.08] tracking-[-0.03em] text-bone max-w-[760px]">
-              Cybersecurity research, typed ontologies, and{' '}
+              Cybersecurity research, agentic memory, and{' '}
               <em className="font-serif italic font-normal text-muted">
                 no-human-in-the-loop defense.
               </em>

@@ -94,10 +94,10 @@ export default function ContactSection() {
                     href={link.href}
                     target={link.href.startsWith('mailto:') ? undefined : '_blank'}
                     rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                    className="group flex justify-between items-center py-3.5 border-b border-bone/[0.08] font-medium text-bone hover:text-ember hover:pl-1.5 transition-all"
+                    className="group flex flex-wrap justify-between items-center gap-2 py-3.5 border-b border-bone/[0.08] font-medium text-bone hover:text-ember hover:pl-1.5 transition-all"
                   >
                     <span>{link.name}</span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-normal text-dim group-hover:text-bone transition-colors">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-normal text-dim group-hover:text-bone transition-colors break-all">
                       <span>{link.handle}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
@@ -107,7 +107,7 @@ export default function ContactSection() {
             </div>
 
             <div className="font-mono text-xs text-dim">
-              Kolkata, WB, India · Responsive across IST &amp; UTC overlaps
+              sagnik@sotanikai.in · Responsive across IST &amp; UTC overlaps
             </div>
           </div>
 

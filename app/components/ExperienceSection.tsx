@@ -19,7 +19,7 @@ export default function ExperienceSection() {
             </h2>
           </div>
           <p className="font-mono text-xs text-dim">
-            {EDUCATION.degree} · {EDUCATION.school} · CGPA {EDUCATION.cgpa}
+            {EDUCATION.degree} · {EDUCATION.school}
           </p>
         </div>
 
@@ -70,9 +70,8 @@ export default function ExperienceSection() {
               <h3 className="text-lg font-medium text-bone leading-snug">{EDUCATION.degree}</h3>
               <div className="text-ember text-sm font-medium mt-0.5">{EDUCATION.school}</div>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+            <div className="text-sm text-muted">
               <span>{EDUCATION.location}</span>
-              <span className="font-mono text-bone font-medium">CGPA {EDUCATION.cgpa}</span>
             </div>
           </div>
         </div>

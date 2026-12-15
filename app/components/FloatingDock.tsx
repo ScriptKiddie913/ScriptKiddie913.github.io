@@ -67,7 +67,7 @@ export default function FloatingDock() {
       aria-label="Sections"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="hidden md:flex fixed left-1/2 bottom-5 -translate-x-1/2 z-40 items-end gap-1.5 p-2 rounded-[20px] frosted-panel"
+      className="flex fixed left-1/2 bottom-3 sm:bottom-5 -translate-x-1/2 z-40 items-end gap-1 sm:gap-1.5 p-1.5 sm:p-2 rounded-[18px] sm:rounded-[20px] frosted-panel max-w-[calc(100vw-20px)]"
     >
       {DOCK_ITEMS.map(({ id, href, label, Icon }) => {
         const active = activeId === id
@@ -84,13 +84,13 @@ export default function FloatingDock() {
               transform: `scale(${scale})`,
               margin: scale > 1 ? `0 ${(scale - 1) * 10}px` : undefined,
             }}
-            className={`group relative grid place-items-center w-11 h-11 rounded-[13px] origin-bottom transition-colors duration-200 ${
+            className={`group relative grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-[11px] sm:rounded-[13px] origin-bottom transition-colors duration-200 ${
               active
                 ? 'text-bone bg-bone/[0.08]'
                 : 'text-muted hover:text-bone hover:bg-bone/[0.08]'
             }`}
           >
-            <Icon className="w-5 h-5" />
+            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
             {active && (
               <span className="absolute -bottom-1.5 w-1 h-1 rounded-full bg-ember" />
             )}

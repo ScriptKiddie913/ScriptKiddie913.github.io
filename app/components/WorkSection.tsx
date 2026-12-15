@@ -10,7 +10,7 @@ import { CHAKRAVYU_AGENTS, PROJECTS, type ProjectItem } from '../data/portfolio'
 const CATEGORIES: ('All' | ProjectItem['category'])[] = [
   'All',
   'Defense',
-  'Ontology',
+  'Memory & AI',
   'Intelligence',
   'Red-Team',
   'Range',
@@ -39,7 +39,7 @@ export default function WorkSection() {
               Systems
             </div>
             <h2 className="font-medium text-[clamp(28px,3.6vw,46px)] leading-[1.08] tracking-[-0.03em] text-bone">
-              Defense, ontology, and{' '}
+              Defense, intelligence, and{' '}
               <em className="font-serif italic font-normal text-muted">adversarial tooling.</em>
             </h2>
           </div>
@@ -80,7 +80,7 @@ export default function WorkSection() {
 
         {/* Master-Detail Interactive Workbench */}
         <div className="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-4">
-          <div className="frosted-panel rounded-[20px] p-2.5 divide-y divide-bone/[0.07]">
+          <div className="frosted-panel rounded-[20px] p-2.5 divide-y divide-bone/[0.07] min-w-0">
             {filtered.map((project) => {
               const selected = project.id === activeProject.id
               return (
@@ -128,8 +128,9 @@ export default function WorkSection() {
             borderRadius={20}
             strength={0.6}
             duration={4}
+            className="w-full max-w-full min-w-0"
           >
-            <div className="frosted-panel rounded-[20px] p-6 sm:p-8 h-full flex flex-col justify-between gap-6">
+            <div className="frosted-panel rounded-[20px] p-5 sm:p-8 h-full flex flex-col justify-between gap-6 min-w-0">
               <div>
                 <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-bone/[0.08]">
                   <div className="flex items-center gap-4">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { setCursorLightConfig } from 'metal-fx'
+import BackgroundBackdrop from './components/BackgroundBackdrop'
 import LoadingScreen from './components/LoadingScreen'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
@@ -25,7 +26,9 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-obsidian text-bone relative">
+    <div className="min-h-screen text-bone relative isolate overflow-x-clip">
+      <BackgroundBackdrop />
+
       <AnimatePresence>
         {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
       </AnimatePresence>
@@ -39,7 +42,7 @@ export default function HomePage() {
 
       <Navbar />
 
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <TechMarquee />
         <AboutSection />
@@ -51,7 +54,9 @@ export default function HomePage() {
         <ContactSection />
       </main>
 
-      <Footer />
+      <div className="relative z-10">
+        <Footer />
+      </div>
       <FloatingDock />
     </div>
   )
