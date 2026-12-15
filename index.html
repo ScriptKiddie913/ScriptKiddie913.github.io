@@ -1,1037 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>disavowed913 | Cybersecurity Researcher & Offensive Security Specialist</title>
-  <meta name="description" content="Cybersecurity researcher, bug bounty hunter, and OSINT specialist. Certified in mobile app pentesting, network security, and application security. Dark web reconnaissance expert.">
-  <meta name="theme-color" content="#001820">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/cyber.css">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            mono: ['JetBrains Mono', 'monospace'],
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif']
-          },
-          colors: {
-            neon: '#00ffd5',
-            cyber: '#0aff9d',
-            darkbg: '#020617',
-            purple: {
-              500: '#a855f7',
-              600: '#9333ea',
-              700: '#7e22ce'
-            }
-          }
-        }
-      }
-    }
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagnik Saha — disavowed913 · Offensive security &amp; agentic intelligence</title>
+<meta name="description" content="Sagnik Saha (disavowed913): cybersecurity researcher, bug bounty hunter and OSINT specialist. Founder of SoTaNik_AI, building agentic systems for threat intelligence and dark web reconnaissance.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="canonical" href="https://disavowed913.me/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sagnik Saha — disavowed913">
+<meta property="og:description" content="Offensive security research, amplified by agents. Founder of SoTaNik_AI.">
+<meta property="og:url" content="https://disavowed913.me/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+</defs></svg>
+<a class="sr" href="#about">Skip to content</a>
 
-<body class="bg-darkbg text-gray-200 font-sans overflow-x-hidden">
-
-<!-- Live Cyber Attack Map Background -->
-<div class="cyber-map-background" aria-hidden="true">
-  <iframe 
-    src="https://threatmap.checkpoint.com/ThreatPortal/livemap.html" 
-    frameborder="0" 
-    scrolling="no"
-    allow="autoplay"
-    title="Cyber Threat Map">
-  </iframe>
-</div>
-
-<!-- Floating particles effect -->
-<div class="particles" aria-hidden="true">
-  <div class="particle" style="left:10%;top:20%;animation-delay:0s;"></div>
-  <div class="particle" style="left:25%;top:40%;animation-delay:2s;"></div>
-  <div class="particle" style="left:50%;top:10%;animation-delay:4s;"></div>
-  <div class="particle" style="left:70%;top:60%;animation-delay:1s;"></div>
-  <div class="particle" style="left:85%;top:30%;animation-delay:3s;"></div>
-  <div class="particle" style="left:15%;top:70%;animation-delay:5s;"></div>
-  <div class="particle" style="left:90%;top:80%;animation-delay:2.5s;"></div>
-  <div class="particle" style="left:40%;top:90%;animation-delay:1.5s;"></div>
-</div>
-
-<!-- Navigation -->
-<nav class="fixed top-0 w-full z-50 backdrop-blur-md bg-darkbg/70 border-b border-gray-800/50">
-  <div class="max-w-7xl mx-auto px-6 py-4">
-    <div class="flex justify-between items-center">
-      <div class="font-display text-2xl font-bold text-neon glow-text">disavowed913</div>
-      <div class="hidden md:flex gap-6 font-mono text-sm">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </div>
-      <button class="md:hidden text-neon" id="mobile-menu-btn">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
-    </div>
-    <!-- Mobile Menu -->
-    <div class="hidden mobile-menu mt-4 pb-4 md:hidden" id="mobile-menu">
-      <div class="flex flex-col gap-3 font-mono text-sm">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </div>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="cyber-hero pt-20">
-  <div class="scanline" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="tagline fade-in-up" style="animation-delay:0.2s;">🔐 Cybersecurity Researcher • Bug Bounty Hunter • Dark Web Recon Specialist</div>
-    <h1 class="font-display fade-in-up" style="animation-delay:0.3s;">disavowed913</h1>
-    <h2 class="text-xl md:text-3xl font-display font-bold text-gray-300 mb-6 fade-in-up" style="animation-delay:0.4s;">
-      Offensive Security Specialist & OSINT Expert
-    </h2>
-    <div class="flex flex-wrap gap-3 text-sm md:text-base font-mono text-gray-400 mb-8 fade-in-up" style="animation-delay:0.5s;">
-      <span class="flex items-center gap-2">� Founder of SoTaNik_AI</span>
-      <span class="flex items-center gap-2">🏆 17+ Industry Certifications</span>
-      <span class="flex items-center gap-2">🎯 Bug Bounty Hunter</span>
-    </div>
-    <p class="lead fade-in-up" style="animation-delay:0.6s;">
-      Specialized in mobile application penetration testing, network security, dark web reconnaissance, and AI-driven OSINT operations. 
-      Founder of SoTaNik_AI with expertise in vulnerability research, threat intelligence, and advanced security analysis across multiple domains.
-    </p>
-    <div class="flex gap-4 mt-8 flex-wrap fade-in-up" style="animation-delay:0.7s;">
-      <a href="#contact" class="neon-btn"><span>💬 Get in Touch</span></a>
-      <a href="#certifications" class="neon-btn secondary"><span>🎖️ View Certifications</span></a>
-      <a href="https://sotanikai.in" target="_blank" rel="noopener noreferrer" class="neon-btn secondary"><span>🌐 Live Platform</span></a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="disavowed913 — home"><canvas data-orb="working" data-preset="32" data-px="32" role="img" aria-label="Agent status"></canvas>disavowed913</a>
+    <div class="bar-right">
+      <span class="status"><i></i>Open to engagements</span>
+      <button class="kbd-btn" data-cmd aria-haspopup="dialog" aria-label="Open command menu"><svg class="icon"><use href="#i-search"/></svg><span>Menu</span><kbd id="kbdHint">⌘K</kbd></button>
     </div>
   </div>
 </header>
 
-<!-- ABOUT ME -->
-<section id="about" class="py-24 px-6 max-w-6xl mx-auto reveal">
-  <h2 class="section-title">
-    <span class="text-4xl">💫</span> About Me
-  </h2>
-  <div class="glass-card">
-    <div class="space-y-6 text-gray-300 leading-relaxed text-lg">
-      <p>
-        I am a passionate <strong class="text-neon">Cybersecurity Researcher</strong>, <strong class="text-neon">Bug Bounty Hunter</strong>, 
-        and <strong class="text-cyber">Dark Web Reconnaissance Specialist</strong> with expertise in offensive security and threat intelligence. 
-        As the founder of <strong class="text-cyber">SoTaNik_AI</strong>, I specialize in cutting-edge security research combining AI-driven analysis with traditional penetration testing methodologies.
-      </p>
-      <p>
-        My expertise spans <strong class="text-neon">Mobile Application Penetration Testing</strong>, <strong class="text-neon">Network Security</strong>, 
-        <strong class="text-cyber">Web Application Security</strong>, and <strong class="text-cyber">Advanced OSINT Operations</strong>. 
-        I actively conduct vulnerability research through major bug bounty platforms including ComOlho, participate in CTF competitions (picoCTF, HackTheBox, Defcon), 
-        and host my own sponsored CTF event, SCPCTF.
-      </p>
-      <p>
-        I have developed innovative <strong class="text-neon">Agentic AI-based projects</strong> that continuously monitor underground forums like BreachForums and Nulled for data leaks, 
-        automatically adapting to new domains when they shut down. Currently developing <strong class="text-cyber">SoTaNik OSINT HUB</strong>, 
-        an LLM-backed OSINT tool designed for comprehensive intelligence gathering and analysis.
-      </p>
-      <div class="grid md:grid-cols-3 gap-4 mt-8">
-        <div class="stat-card">
-          <div class="stat-number">17+</div>
-          <div class="stat-label">Certifications</div>
+<main>
+<section class="hero" style="padding-top:120px">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <canvas class="hero-orb" data-orb="searching" data-preset="64" data-px="560" data-dots="2.2" data-dot-size="1.8" data-color="#e8643a" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow fade">Sagnik Saha · disavowed913</div>
+        <h1><span class="w"><span style="--i:0">Offensive</span></span> <span class="w"><span style="--i:1">security</span></span> <span class="w"><span style="--i:2">research,</span></span> <span class="w"><span style="--i:3"><em class="serif">amplified</em></span></span> <span class="w"><span style="--i:4"><em class="serif">by</em></span></span> <span class="w"><span style="--i:5"><em class="serif">agents.</em></span></span></h1>
+        <p class="lead fade" style="--d:2">Cybersecurity researcher, bug bounty hunter and OSINT specialist. Founder of <b>SoTaNik_AI</b> — building agentic systems that monitor underground forums for leaks, correlate intelligence, and adapt when infrastructure moves.</p>
+        <div class="cta fade" style="--d:3">
+          <a class="btn btn-primary" href="#contact">Start a conversation<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#work">View work</a>
+          <a class="btn btn-ghost" href="https://sotanikai.in" target="_blank" rel="noopener noreferrer">SoTaNik_AI<svg class="icon"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="stat-card">
-          <div class="stat-number">5+</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-number">50+</div>
-          <div class="stat-label">Security Findings</div>
+        <div class="metrics fade" style="--d:4">
+          <div class="metric"><b data-count="17" data-suffix="+">17+</b><span>Certifications</span></div>
+          <div class="metric"><b data-count="5" data-suffix="+">5+</b><span>Years in security</span></div>
+          <div class="metric"><b data-count="50" data-suffix="+">50+</b><span>Security findings</span></div>
         </div>
       </div>
+      <aside class="console fade" style="--d:3" id="console" aria-label="Illustrative agent pipeline">
+        <div class="console-head">
+          <canvas id="consoleOrb" data-orb="connecting" data-preset="32" data-px="40" role="img" aria-label="Agent status"></canvas>
+          <div class="t"><b>forum-monitor</b><small id="consoleState" aria-live="polite">Connecting…</small></div>
+          <span class="chip hot">Agent</span>
+        </div>
+        <ol class="trace"><li class="step"><span class="dot"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><h4>Resolve watchlist</h4><p>BreachForums · Nulled · more sources</p></div></li><li class="step"><span class="dot"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><h4>Detect domain changes</h4><p>takedown → locate the successor</p></div></li><li class="step"><span class="dot"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><h4>Collect new posts</h4><p>extract leak indicators</p></div></li><li class="step"><span class="dot"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><h4>Correlate entities</h4><p>match against known intelligence</p></div></li><li class="step"><span class="dot"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><h4>Compose brief</h4><p>summary queued for analyst review</p></div></li></ol>
+        <div class="console-foot"><span>illustrative pipeline</span><span>autonomous · self-adapting</span></div>
+      </aside>
     </div>
   </div>
 </section>
 
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Nessus</span><span>Burp Suite Pro</span><span>OpenCTI</span><span>Splunk</span><span>Maltego</span><span>LLM Pentest Tools</span><span>TPOT (Honeypot)</span><span>Ghidra</span><span>HexStrike</span><span>Python</span><span>Java</span><span>C</span><span>Bash</span><span>SQL</span><span>React</span><span>JavaScript</span><span>Nessus</span><span>Burp Suite Pro</span><span>OpenCTI</span><span>Splunk</span><span>Maltego</span><span>LLM Pentest Tools</span><span>TPOT (Honeypot)</span><span>Ghidra</span><span>HexStrike</span><span>Python</span><span>Java</span><span>C</span><span>Bash</span><span>SQL</span><span>React</span><span>JavaScript</span></div></div>
 
-
-<!-- EXPERIENCE -->
-<section id="experience" class="py-24 px-6 max-w-6xl mx-auto reveal">
-  <h2 class="section-title">
-    <span class="text-4xl">💼</span> Professional Experience
-  </h2>
-  
-  <div class="space-y-6">
-    <div class="glass-card timeline-card">
-      <div class="timeline-marker"></div>
-      <h3 class="text-xl font-bold text-cyber mb-2">Security Analyst Intern</h3>
-      <p class="text-neon font-semibold mb-2">Shadowfox</p>
-      <p class="text-gray-400 font-mono text-sm mb-4">Certificate ID: SF10VIP03</p>
-      <p class="text-gray-300 leading-relaxed">
-        Completed intensive 1-month internship focusing on threat analysis, vulnerability assessment, and security operations. 
-        Gained hands-on experience in identifying security vulnerabilities and implementing defensive measures.
-      </p>
-    </div>
-
-    <div class="glass-card timeline-card">
-      <div class="timeline-marker"></div>
-      <h3 class="text-xl font-bold text-cyber mb-2">Freelance Bug Bounty Hunter</h3>
-      <p class="text-neon font-semibold mb-2">ComOlho & Various Platforms</p>
-      <p class="text-gray-400 font-mono text-sm mb-4">Ongoing</p>
-      <p class="text-gray-300 leading-relaxed">
-        Actively conducting paid and unpaid bug bounty programs, discovering and responsibly disclosing security vulnerabilities. 
-        Received multiple acknowledgments and rewards for critical security findings.
-      </p>
-    </div>
-
-    <div class="glass-card timeline-card">
-      <div class="timeline-marker"></div>
-      <h3 class="text-xl font-bold text-cyber mb-2">CTF Participant & Organizer</h3>
-      <p class="text-neon font-semibold mb-2">picoCTF, HackTheBox, Defcon & SCPCTF</p>
-      <p class="text-gray-400 font-mono text-sm mb-4">Ongoing</p>
-      <p class="text-gray-300 leading-relaxed">
-        Active participant in major CTF competitions and hosting own sponsored CTF event (SCPCTF - Jan 10-12, 2026). 
-        Specialized in web exploitation, cryptography, forensics, and reverse engineering challenges.
-      </p>
-    </div>
-
-    <div class="glass-card timeline-card">
-      <div class="timeline-marker"></div>
-      <h3 class="text-xl font-bold text-cyber mb-2">Founder & Lead Developer</h3>
-      <p class="text-neon font-semibold mb-2">SoTaNik_AI</p>
-      <p class="text-gray-400 font-mono text-sm mb-4">2024 - Present</p>
-      <p class="text-gray-300 leading-relaxed mb-3">
-        Founded and leading the development of cutting-edge security and OSINT tools:
-      </p>
-      <ul class="space-y-2 text-gray-300">
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Developed Agentic AI system for monitoring BreachForums, Nulled, and other underground forums for data leaks</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Created automated domain tracking system that adapts when forums shut down</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Building SoTaNik OSINT HUB: LLM-backed comprehensive OSINT tool (in development)</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Implementing AI-driven threat intelligence correlation and analysis</li>
-      </ul>
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="sec-no"><b>01</b>About</div>
+      <div class="about-body reveal">
+        <p>I’m a cybersecurity researcher, bug bounty hunter and dark web reconnaissance specialist. As founder of <b>SoTaNik_AI</b>, I combine AI-driven analysis with traditional penetration-testing methodology.</p>
+        <p>My work spans <b>mobile application penetration testing</b>, <b>network security</b>, <b>web application security</b> and <b>advanced OSINT operations</b>. I research vulnerabilities through bug bounty platforms including ComOlho, compete in CTFs — picoCTF, HackTheBox, Defcon — and host my own sponsored event, SCPCTF.</p>
+        <p>I build agentic systems that continuously monitor underground forums such as BreachForums and Nulled for data leaks, adapting automatically when domains shut down. In development: <b>SoTaNik OSINT HUB</b>, an LLM-backed tool for intelligence gathering and analysis.</p>
+      </div>
+      <div class="focus"><div class="card reveal"><h3><span class="n">A</span>Offensive security &amp; bug bounty</h3><ul><li>Web application &amp; API security testing</li><li>Authentication &amp; authorization bypass</li><li>Business logic flaws &amp; access control issues</li><li>OWASP Top 10 &amp; OWASP API Top 10</li><li>CVE analysis &amp; exploit research</li><li>Responsible disclosure &amp; coordinated reporting</li></ul></div><div class="card reveal"><h3><span class="n">B</span>Recon, OSINT &amp; dark web intelligence</h3><ul><li>Advanced recon, enumeration &amp; asset discovery</li><li>Username, domain, IP &amp; infrastructure OSINT</li><li>Underground forum monitoring</li><li>Leak analysis &amp; breach intelligence correlation</li><li>Threat actor &amp; campaign tracking</li></ul></div><div class="card reveal"><h3><span class="n">C</span>AI-driven security research</h3><ul><li>LLM-assisted pentesting &amp; security automation</li><li>Agentic AI for threat monitoring &amp; correlation</li><li>AI-based data structuring &amp; analysis</li><li>Honeypot deployment &amp; attack pattern analysis</li></ul></div><div class="card reveal"><h3><span class="n">D</span>Threat intelligence &amp; blue team</h3><ul><li>MITRE ATT&amp;CK framework</li><li>Threat modeling &amp; adversary emulation</li><li>SIEM analysis &amp; log correlation</li><li>Incident detection &amp; threat contextualization</li></ul></div></div>
     </div>
   </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<section id="certifications" class="py-24 px-6 bg-slate-950 reveal">
-  <div class="max-w-7xl mx-auto">
-    <h2 class="section-title">
-      <span class="text-4xl">🎖️</span> Certifications & Achievements
-    </h2>
-    
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-      
-      <!-- CJMAP 2.0 -->
-      <div class="cert-card">
-        <div class="cert-icon">🔐</div>
-        <h3 class="cert-title">Certified Junior Mobile App Pen Tester 2.0</h3>
-        <p class="cert-org">Sturtle Security Pvt Ltd.</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Dec 2025</p>
-          <p class="cert-id">STURSEC/2024/CJMAP2/001</p>
-        </div>
-        <div class="cert-badge">CJMAP 2.0</div>
-      </div>
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no"><b>02</b>Work</div><h2 class="reveal">Systems that watch, correlate and <em class="serif">adapt.</em></h2></div>
+    <div class="work"><article class="card proj reveal"><div class="proj-orb"><canvas data-orb="connecting" data-preset="64" data-px="64" role="img" aria-label="SoTaNik OSINT HUB status indicator"></canvas></div>
+<div><h3>SoTaNik OSINT HUB</h3><p>An LLM-backed open source intelligence tool built for comprehensive intelligence gathering, data correlation and threat analysis.</p><p>Integrates multiple OSINT sources with AI-driven analysis to support faster, better-grounded decisions.</p><div class="tags"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">OSINT</span><span class="tag">AI/ML</span></div></div><div class="proj-side"><span class="chip hot">In development</span></div></article><article class="card proj reveal"><div class="proj-orb"><canvas data-orb="searching" data-preset="64" data-px="64" role="img" aria-label="Agentic AI Forum Monitor status indicator"></canvas></div>
+<div><h3>Agentic AI Forum Monitor</h3><p>An autonomous system that continuously monitors underground forums — BreachForums, Nulled and others — for data leaks and security threats.</p><p>Adapts automatically when domains change and delivers real-time threat intelligence.</p><div class="tags"><span class="tag">Python</span><span class="tag">AI agents</span><span class="tag">Dark web</span><span class="tag">Threat intel</span></div></div><div class="proj-side"><span class="chip">Live</span></div></article><article class="card proj reveal"><div class="proj-orb"><canvas data-orb="solving" data-preset="64" data-px="64" role="img" aria-label="SoTaNik Security Labs status indicator"></canvas></div>
+<div><h3>SoTaNik Security Labs</h3><p>A professional CTF platform and security training environment with advanced challenges across web exploitation, cryptography, forensics, reverse engineering and penetration testing methodology.</p><div class="tags"><span class="tag">CTF platform</span><span class="tag">Security training</span><span class="tag">Labs</span></div></div><div class="proj-side"><span class="chip">Live</span><a class="link" href="https://labs.sotanikai.in" target="_blank" rel="noopener noreferrer">Access the labs<svg class="icon"><use href="#i-arrow"/></svg></a></div></article></div>
+  </div>
+</section>
 
-      <!-- JWPT -->
-      <div class="cert-card">
-        <div class="cert-icon">🛡️</div>
-        <h3 class="cert-title">Junior Web Penetration Tester (JWPT)</h3>
-        <p class="cert-org">HackersDaddy</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued 2025</p>
-          <p class="cert-id">JWPT2K25B5405</p>
-        </div>
-        <div class="cert-badge">JWPT</div>
-      </div>
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no"><b>03</b>Experience</div><h2 class="reveal">Field work, <em class="serif">on and off the clock.</em></h2></div>
+    <div class="xp"><div class="xp-row reveal"><div class="xp-when">2024 — Present</div><div><h3>Founder &amp; Lead Developer</h3><div class="xp-org">SoTaNik_AI</div><p>Founded and leading development of security and OSINT tooling:</p><ul><li>Agentic AI system monitoring BreachForums, Nulled and other underground forums for data leaks</li><li>Automated domain tracking that adapts when forums shut down</li><li>Building SoTaNik OSINT HUB — an LLM-backed OSINT platform (in development)</li><li>AI-driven threat intelligence correlation and analysis</li></ul></div></div><div class="xp-row reveal"><div class="xp-when">Ongoing</div><div><h3>Freelance Bug Bounty Hunter</h3><div class="xp-org">ComOlho &amp; various platforms</div><p>Active across paid and unpaid bug bounty programs, discovering and responsibly disclosing vulnerabilities. Multiple acknowledgments and rewards for critical findings.</p></div></div><div class="xp-row reveal"><div class="xp-when">Ongoing</div><div><h3>CTF Participant &amp; Organizer</h3><div class="xp-org">picoCTF · HackTheBox · Defcon · SCPCTF</div><p>Active in major CTF competitions and host of SCPCTF, a self-run sponsored event (January 2026). Focus on web exploitation, cryptography, forensics and reverse engineering.</p></div></div><div class="xp-row reveal"><div class="xp-when">1 month</div><div><h3>Security Analyst Intern</h3><div class="xp-org">Shadowfox</div><div class=xp-id>Certificate ID: SF10VIP03</div><p>Intensive internship covering threat analysis, vulnerability assessment and security operations — hands-on identification of vulnerabilities and implementation of defensive measures.</p></div></div></div>
+  </div>
+</section>
 
-      <!-- Legacy System Security -->
-      <div class="cert-card">
-        <div class="cert-icon">💾</div>
-        <h3 class="cert-title">Legacy-System Security Associate</h3>
-        <p class="cert-org">OPSWAT Academy</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Dec 2025 · Expires Nov 2026</p>
-          <p class="cert-id">fEqaeI1-cw</p>
-        </div>
-        <div class="cert-badge">OLSA</div>
-      </div>
-
-      <!-- Secure Storage -->
-      <div class="cert-card">
-        <div class="cert-icon">💽</div>
-        <h3 class="cert-title">Secure Storage Associate</h3>
-        <p class="cert-org">OPSWAT Academy</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Dec 2025 · Expires Nov 2026</p>
-          <p class="cert-id">Rm0In6XDuQ</p>
-        </div>
-        <div class="cert-badge">OSSA</div>
-      </div>
-
-      <!-- Web Traffic Protection -->
-      <div class="cert-card">
-        <div class="cert-icon">🌐</div>
-        <h3 class="cert-title">Web-Traffic Protection Associate</h3>
-        <p class="cert-org">OPSWAT Academy</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Dec 2025 · Expires Nov 2026</p>
-          <p class="cert-id">Ucc9lLmmew</p>
-        </div>
-        <div class="cert-badge">OWPA</div>
-      </div>
-
-      <!-- Network Security -->
-      <div class="cert-card">
-        <div class="cert-icon">🔌</div>
-        <h3 class="cert-title">Network Security Associate</h3>
-        <p class="cert-org">OPSWAT Academy</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Nov 2025 · Expires Oct 2026</p>
-          <p class="cert-id">cw4bjypADQ</p>
-        </div>
-        <div class="cert-badge">ONSA</div>
-      </div>
-
-      <!-- Email Security -->
-      <div class="cert-card">
-        <div class="cert-icon">📧</div>
-        <h3 class="cert-title">Email Security Associate</h3>
-        <p class="cert-org">OPSWAT Academy</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Oct 2025 · Expires Sep 2026</p>
-          <p class="cert-id">L_7vwJeZuA</p>
-        </div>
-        <div class="cert-badge">OESA</div>
-      </div>
-
-      <!-- CNSP -->
-      <div class="cert-card featured">
-        <div class="cert-icon">🏆</div>
-        <h3 class="cert-title">Certified Network Security Practitioner (CNSP)</h3>
-        <p class="cert-org">The SecOps Group (PentestingExams.com)</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Jan 2025 · Expires Jan 2027</p>
-          <p class="cert-id">9584055</p>
-        </div>
-        <div class="cert-skills">
-          <span class="skill-tag">Network Security</span>
-        </div>
-        <div class="cert-badge merit">WITH MERIT</div>
-      </div>
-
-      <!-- Bug Bounty -->
-      <div class="cert-card">
-        <div class="cert-icon">🐛</div>
-        <h3 class="cert-title">ComOlho Bug Bounty</h3>
-        <p class="cert-org">ComOlho Bug Bounty</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Dec 2024</p>
-        </div>
-        <div class="cert-badge">Researcher</div>
-      </div>
-
-      <!-- DS Group -->
-      <div class="cert-card">
-        <div class="cert-icon">🔬</div>
-        <h3 class="cert-title">DS Group Certificate Research Program</h3>
-        <p class="cert-org">DS Group</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Dec 2024</p>
-        </div>
-        <div class="cert-badge">Researcher</div>
-      </div>
-
-      <!-- Databricks -->
-      <div class="cert-card">
-        <div class="cert-icon">🤖</div>
-        <h3 class="cert-title">Academy Accreditation - Generative AI Fundamentals</h3>
-        <p class="cert-org">Databricks</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Sep 2024 · Expires Sep 2026</p>
-          <p class="cert-id">116710928</p>
-        </div>
-        <div class="cert-badge">AI/ML</div>
-      </div>
-
-      <!-- CAP -->
-      <div class="cert-card featured">
-        <div class="cert-icon">🛡️</div>
-        <h3 class="cert-title">Certified AppSec Practitioner (CAP)</h3>
-        <p class="cert-org">The SecOps Group (PentestingExams.com)</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Sep 2024</p>
-          <p class="cert-id">9092500</p>
-        </div>
-        <div class="cert-badge merit">WITH MERIT</div>
-      </div>
-
-      <!-- BTJA -->
-      <div class="cert-card featured">
-        <div class="cert-icon">🔵</div>
-        <h3 class="cert-title">Blue Team Junior Analyst (BTJA)</h3>
-        <p class="cert-org">Security Blue Team</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued Jul 2024</p>
-          <p class="cert-id">437075840</p>
-        </div>
-        <div class="cert-skills">
-          <span class="skill-tag">Threat & Vulnerability Management</span>
-          <span class="skill-tag">Vulnerability Assessment</span>
-          <span class="skill-tag">Ethical Hacking</span>
-          <span class="skill-tag">Penetration Testing</span>
-          <span class="skill-tag">Threat Assessment</span>
-          <span class="skill-tag">Digital Forensics</span>
-        </div>
-        <div class="cert-badge">Blue Team</div>
-      </div>
-
-      <!-- Cisco Ethical Hacker -->
-      <div class="cert-card">
-        <div class="cert-icon">🌐</div>
-        <h3 class="cert-title">Ethical Hacker</h3>
-        <p class="cert-org">Cisco</p>
-        <div class="cert-details">
-          <p class="cert-date">Certified</p>
-        </div>
-        <div class="cert-badge">Cisco</div>
-      </div>
-
-      <!-- ISO 27001 -->
-      <div class="cert-card">
-        <div class="cert-icon">📜</div>
-        <h3 class="cert-title">ISO/IEC 27001:2022 Information Security Associate</h3>
-        <p class="cert-org">Skillfront</p>
-        <div class="cert-details">
-          <p class="cert-date">Certified</p>
-          <p class="cert-id">95156658792412</p>
-        </div>
-        <div class="cert-badge">ISO</div>
-      </div>
-
-      <!-- CompTIA -->
-      <div class="cert-card">
-        <div class="cert-icon">🔍</div>
-        <h3 class="cert-title">CompTIA Cybersecurity Analyst+: Digital Forensics</h3>
-        <p class="cert-org">CompTIA</p>
-        <div class="cert-details">
-          <p class="cert-date">Certified</p>
-        </div>
-        <div class="cert-badge">CompTIA</div>
-      </div>
-
-      <!-- Oracle -->
-      <div class="cert-card">
-        <div class="cert-icon">☁️</div>
-        <h3 class="cert-title">Oracle Certified Foundation Associate</h3>
-        <p class="cert-org">Oracle</p>
-        <div class="cert-details">
-          <p class="cert-date">Issued 2025</p>
-        </div>
-        <div class="cert-badge">Oracle</div>
-      </div>
-
+<section id="credentials">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no"><b>04</b>Credentials</div><h2 class="reveal">Seventeen certifications, <em class="serif">verifiable.</em></h2></div>
+    <div class="filters reveal" role="group" aria-label="Filter credentials"><button class="pill" data-f="all" aria-pressed="true">All<sup>17</sup></button><button class="pill" data-f="off" aria-pressed="false">Offensive<sup>4</sup></button><button class="pill" data-f="net" aria-pressed="false">Network<sup>6</sup></button><button class="pill" data-f="blue" aria-pressed="false">Blue team &amp; DFIR<sup>3</sup></button><button class="pill" data-f="res" aria-pressed="false">Research<sup>2</sup></button><button class="pill" data-f="ai" aria-pressed="false">AI &amp; Cloud<sup>2</sup></button></div>
+    <div class="creds reveal">
+<article class="cred" data-cat="off"><div><h4>Certified Junior Mobile App Pen Tester 2.0<span class="badge">CJMAP 2.0</span></h4><small>Sturtle Security Pvt Ltd.</small></div><time>Dec 2025</time><button class="copy" data-copy="STURSEC/2024/CJMAP2/001" aria-label="Copy credential ID STURSEC/2024/CJMAP2/001"><svg class="icon"><use href="#i-copy"/></svg><span>STURSEC/2024/CJMAP2/001</span></button></article>
+<article class="cred" data-cat="off"><div><h4>Junior Web Penetration Tester (JWPT)</h4><small>HackersDaddy</small></div><time>2025</time><button class="copy" data-copy="JWPT2K25B5405" aria-label="Copy credential ID JWPT2K25B5405"><svg class="icon"><use href="#i-copy"/></svg><span>JWPT2K25B5405</span></button></article>
+<article class="cred" data-cat="off"><div><h4>Certified AppSec Practitioner (CAP)<span class="badge">With merit</span></h4><small>The SecOps Group · PentestingExams.com</small></div><time>Sep 2024</time><button class="copy" data-copy="9092500" aria-label="Copy credential ID 9092500"><svg class="icon"><use href="#i-copy"/></svg><span>9092500</span></button></article>
+<article class="cred" data-cat="off"><div><h4>Ethical Hacker</h4><small>Cisco</small></div><time>Certified</time><span></span></article>
+<article class="cred" data-cat="net"><div><h4>Certified Network Security Practitioner (CNSP)<span class="badge">With merit</span></h4><small>The SecOps Group · PentestingExams.com</small></div><time>Jan 2025</time><button class="copy" data-copy="9584055" aria-label="Copy credential ID 9584055"><svg class="icon"><use href="#i-copy"/></svg><span>9584055</span></button></article>
+<article class="cred" data-cat="net"><div><h4>Legacy-System Security Associate<span class="badge">OLSA</span></h4><small>OPSWAT Academy</small></div><time>Dec 2025</time><button class="copy" data-copy="fEqaeI1-cw" aria-label="Copy credential ID fEqaeI1-cw"><svg class="icon"><use href="#i-copy"/></svg><span>fEqaeI1-cw</span></button></article>
+<article class="cred" data-cat="net"><div><h4>Secure Storage Associate<span class="badge">OSSA</span></h4><small>OPSWAT Academy</small></div><time>Dec 2025</time><button class="copy" data-copy="Rm0In6XDuQ" aria-label="Copy credential ID Rm0In6XDuQ"><svg class="icon"><use href="#i-copy"/></svg><span>Rm0In6XDuQ</span></button></article>
+<article class="cred" data-cat="net"><div><h4>Web-Traffic Protection Associate<span class="badge">OWPA</span></h4><small>OPSWAT Academy</small></div><time>Dec 2025</time><button class="copy" data-copy="Ucc9lLmmew" aria-label="Copy credential ID Ucc9lLmmew"><svg class="icon"><use href="#i-copy"/></svg><span>Ucc9lLmmew</span></button></article>
+<article class="cred" data-cat="net"><div><h4>Network Security Associate<span class="badge">ONSA</span></h4><small>OPSWAT Academy</small></div><time>Nov 2025</time><button class="copy" data-copy="cw4bjypADQ" aria-label="Copy credential ID cw4bjypADQ"><svg class="icon"><use href="#i-copy"/></svg><span>cw4bjypADQ</span></button></article>
+<article class="cred" data-cat="net"><div><h4>Email Security Associate<span class="badge">OESA</span></h4><small>OPSWAT Academy</small></div><time>Oct 2025</time><button class="copy" data-copy="L_7vwJeZuA" aria-label="Copy credential ID L_7vwJeZuA"><svg class="icon"><use href="#i-copy"/></svg><span>L_7vwJeZuA</span></button></article>
+<article class="cred" data-cat="blue"><div><h4>Blue Team Junior Analyst (BTJA)</h4><small>Security Blue Team</small></div><time>Jul 2024</time><button class="copy" data-copy="437075840" aria-label="Copy credential ID 437075840"><svg class="icon"><use href="#i-copy"/></svg><span>437075840</span></button></article>
+<article class="cred" data-cat="blue"><div><h4>CompTIA Cybersecurity Analyst+: Digital Forensics</h4><small>CompTIA</small></div><time>Certified</time><span></span></article>
+<article class="cred" data-cat="blue"><div><h4>ISO/IEC 27001:2022 Information Security Associate</h4><small>Skillfront</small></div><time>Certified</time><button class="copy" data-copy="95156658792412" aria-label="Copy credential ID 95156658792412"><svg class="icon"><use href="#i-copy"/></svg><span>95156658792412</span></button></article>
+<article class="cred" data-cat="res"><div><h4>ComOlho Bug Bounty<span class="badge">Researcher</span></h4><small>ComOlho Bug Bounty</small></div><time>Dec 2024</time><span></span></article>
+<article class="cred" data-cat="res"><div><h4>DS Group Certificate Research Program<span class="badge">Researcher</span></h4><small>DS Group</small></div><time>Dec 2024</time><span></span></article>
+<article class="cred" data-cat="ai"><div><h4>Academy Accreditation — Generative AI Fundamentals</h4><small>Databricks</small></div><time>Sep 2024</time><button class="copy" data-copy="116710928" aria-label="Copy credential ID 116710928"><svg class="icon"><use href="#i-copy"/></svg><span>116710928</span></button></article>
+<article class="cred" data-cat="ai"><div><h4>Oracle Certified Foundation Associate</h4><small>Oracle</small></div><time>2025</time><span></span></article>
     </div>
   </div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills" class="py-24 px-6 max-w-6xl mx-auto reveal">
-  <h2 class="section-title">
-    <span class="text-4xl">⚡</span> Technical Skills & Expertise
-  </h2>
-  
-  <div class="grid md:grid-cols-2 gap-8">
-    <!-- Software Tools -->
-    <div class="glass-card">
-      <h3 class="text-xl font-bold text-cyber mb-6 flex items-center gap-2 font-display">
-        <span class="text-2xl">🛠️</span> Security Tools & Platforms
-      </h3>
-      <div class="flex flex-wrap gap-3">
-        <span class="skill-badge">Nessus</span>
-        <span class="skill-badge">Burp Suite Pro</span>
-        <span class="skill-badge">OpenCTI</span>
-        <span class="skill-badge">Splunk</span>
-        <span class="skill-badge">Maltego</span>
-        <span class="skill-badge">LLM Pentest Tools</span>
-        <span class="skill-badge">TPOT (Honeypot)</span>
-        <span class="skill-badge">Ghidra</span>
-        <span class="skill-badge">HexStrike</span>
-      </div>
-      <div class="proficiency-bar mt-4">
-        <div class="proficiency-level" style="width: 95%;">Advanced</div>
-      </div>
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no"><b>05</b>Stack</div><h2 class="reveal">Tools I reach for <em class="serif">first.</em></h2></div>
+    <div class="stack-grid">
+      <div class="card reveal"><h3>Security tools<span class="lvl">Advanced</span></h3><div class="chips"><span class="tag">Nessus</span><span class="tag">Burp Suite Pro</span><span class="tag">OpenCTI</span><span class="tag">Splunk</span><span class="tag">Maltego</span><span class="tag">LLM Pentest Tools</span><span class="tag">TPOT (Honeypot)</span><span class="tag">Ghidra</span><span class="tag">HexStrike</span></div></div>
+      <div class="card reveal" style="--d:1"><h3>Programming<span class="lvl">Intermediate</span></h3><div class="chips"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span><span class="tag">Bash</span><span class="tag">SQL</span><span class="tag">React</span><span class="tag">JavaScript</span></div></div>
+      <div class="card reveal" style="--d:2"><h3>Languages</h3><div class="langs"><div>English<span>Advanced</span></div><div>Hindi<span>Advanced</span></div><div>Bengali<span>Advanced</span></div><div>Russian<span>Low-key</span></div></div></div>
     </div>
-
-    <!-- Programming -->
-    <div class="glass-card">
-      <h3 class="text-xl font-bold text-cyber mb-6 flex items-center gap-2 font-display">
-        <span class="text-2xl">💻</span> Programming Languages
-      </h3>
-      <div class="flex flex-wrap gap-3">
-        <span class="skill-badge">Python</span>
-        <span class="skill-badge">Java</span>
-        <span class="skill-badge">C</span>
-        <span class="skill-badge">Bash Script</span>
-        <span class="skill-badge">SQL</span>
-        <span class="skill-badge">React</span>
-        <span class="skill-badge">JavaScript</span>
-      </div>
-      <div class="proficiency-bar mt-4">
-        <div class="proficiency-level" style="width: 85%;">Intermediate</div>
-      </div>
-    </div>
-
-    <!-- Security Domains -->
-    <div class="glass-card">
-      <h3 class="text-xl font-bold text-cyber mb-6 flex items-center gap-2 font-display">
-        <span class="text-2xl">🔐</span> Security Domains
-      </h3>
-      <ul class="space-y-3 text-gray-300">
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Mobile Application Penetration Testing</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Web Application Security Testing</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Network Security & Infrastructure</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Dark Web Reconnaissance</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> OSINT & Threat Intelligence</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Digital Forensics & Incident Response</li>
-        <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> AI-Assisted Security Analysis</li>
-      </ul>
-    </div>
-
-    <!-- Languages -->
-    <div class="glass-card">
-      <h3 class="text-xl font-bold text-cyber mb-6 flex items-center gap-2 font-display">
-        <span class="text-2xl">🗣️</span> Communication Languages
-      </h3>
-      <div class="space-y-4">
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-300 font-semibold">English</span>
-            <span class="text-neon">Advanced</span>
-          </div>
-          <div class="proficiency-bar">
-            <div class="proficiency-level" style="width: 95%;"></div>
-          </div>
-        </div>
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-300 font-semibold">Hindi</span>
-            <span class="text-neon">Advanced</span>
-          </div>
-          <div class="proficiency-bar">
-            <div class="proficiency-level" style="width: 95%;"></div>
-          </div>
-        </div>
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-300 font-semibold">Bengali</span>
-            <span class="text-neon">Advanced</span>
-          </div>
-          <div class="proficiency-bar">
-            <div class="proficiency-level" style="width: 95%;"></div>
-          </div>
-        </div>
-        <div>
-          <div class="flex justify-between mb-2">
-            <span class="text-gray-300 font-semibold">Russian</span>
-            <span class="text-neon">Low-key</span>
-          </div>
-          <div class="proficiency-bar">
-            <div class="proficiency-level" style="width: 40%;"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tech Stack -->
-  <div class="mt-12">
-    <h3 class="text-2xl font-bold text-neon mb-6 font-display">Technology Stack</h3>
-    <div class="glass-card">
-      <div class="flex flex-wrap gap-3 items-center justify-center">
-        <img src="https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white" alt="C" class="tech-badge">
-        <img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" class="tech-badge">
-        <img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54" alt="Python" class="tech-badge">
-        <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E" alt="JavaScript" class="tech-badge">
-        <img src="https://img.shields.io/badge/bash_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white" alt="Bash" class="tech-badge">
-        <img src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" alt="React" class="tech-badge">
-        <img src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" class="tech-badge">
-        <img src="https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white" alt="Postgres" class="tech-badge">
-        <img src="https://img.shields.io/badge/splunk-%23000000.svg?style=for-the-badge&logo=splunk&logoColor=white" alt="Splunk" class="tech-badge">
-        <img src="https://img.shields.io/badge/tor-%237E4798.svg?style=for-the-badge&logo=tor-project&logoColor=white" alt="Tor" class="tech-badge">
-        <img src="https://img.shields.io/badge/wireguard-%2388171A.svg?style=for-the-badge&logo=wireguard&logoColor=white" alt="WireGuard" class="tech-badge">
-        <img src="https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" class="tech-badge">
-        <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" class="tech-badge">
-        <img src="https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white" alt="TensorFlow" class="tech-badge">
-        <img src="https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" class="tech-badge">
-      </div>
-    </div>
+    <div class="more"><div class="card reveal"><h3>Also works with</h3><div class="chips"><span class="tag">Windows Terminal</span><span class="tag">PHP</span><span class="tag">Cloudflare</span><span class="tag">Firebase</span><span class="tag">Vercel</span><span class="tag">Netlify</span><span class="tag">WordPress</span><span class="tag">Vite</span><span class="tag">Tailwind</span><span class="tag">Streamlit</span><span class="tag">React Query</span><span class="tag">React Native</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Apache</span><span class="tag">Nginx</span><span class="tag">Postgres</span><span class="tag">Supabase</span><span class="tag">Canva</span><span class="tag">Figma</span><span class="tag">Pandas</span><span class="tag">TensorFlow</span><span class="tag">GitLab</span><span class="tag">GitHub</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span><span class="tag">OpenAPI</span><span class="tag">Raspberry Pi</span><span class="tag">Tampermonkey</span><span class="tag">Tor</span><span class="tag">WireGuard</span></div></div></div>
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="py-24 px-6 bg-slate-950 reveal">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="section-title">
-      <span class="text-4xl">🚀</span> Featured Projects & Initiatives
-    </h2>
-    
-    <div class="grid md:grid-cols-2 gap-8">
-      
-      <!-- SoTaNik OSINT HUB -->
-      <div class="glass-card project-card">
-        <div class="project-icon">🔍</div>
-        <h3 class="text-2xl font-bold text-neon mb-3 font-display">SoTaNik OSINT HUB</h3>
-        <p class="text-gray-400 text-sm mb-3 font-mono">Status: In Development</p>
-        <p class="text-gray-300 leading-relaxed mb-4">
-          Advanced LLM-backed Open Source Intelligence tool designed for comprehensive intelligence gathering, data correlation, and threat analysis. 
-          Integrates multiple OSINT sources with AI-driven analysis for enhanced decision-making.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-4">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">LLM</span>
-          <span class="tech-tag">OSINT</span>
-          <span class="tech-tag">AI/ML</span>
-        </div>
-        <span class="project-status developing">🔨 In Development</span>
-      </div>
-
-      <!-- Agentic AI Monitoring -->
-      <div class="glass-card project-card">
-        <div class="project-icon">🤖</div>
-        <h3 class="text-2xl font-bold text-neon mb-3 font-display">Agentic AI Forum Monitor</h3>
-        <p class="text-gray-400 text-sm mb-3 font-mono">Status: Live</p>
-        <p class="text-gray-300 leading-relaxed mb-4">
-          Autonomous AI system that continuously monitors underground forums (BreachForums, Nulled, etc.) for data leaks and security threats. 
-          Automatically adapts to new domain changes and provides real-time threat intelligence.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-4">
-          <span class="tech-tag">Python</span>
-          <span class="tech-tag">AI Agents</span>
-          <span class="tech-tag">Dark Web</span>
-          <span class="tech-tag">Threat Intel</span>
-        </div>
-        <span class="project-status live">✅ Live</span>
-      </div>
-
-      <!-- SCPCTF -->
-      <div class="glass-card project-card">
-        <div class="project-icon">🏁</div>
-        <h3 class="text-2xl font-bold text-neon mb-3 font-display">SoTaNik Security Labs</h3>
-        <p class="text-gray-400 text-sm mb-3 font-mono">Status: Live</p>
-        <p class="text-gray-300 leading-relaxed mb-4">
-          Professional CTF platform and security training environment featuring advanced challenges in web exploitation, cryptography, forensics, reverse engineering, and penetration testing methodologies.
-        </p>
-        <div class="flex flex-wrap gap-2 mb-4">
-          <span class="tech-tag">CTF Platform</span>
-          <span class="tech-tag">Security Training</span>
-          <span class="tech-tag">Labs</span>
-        </div>
-        <a href="https://labs.sotanikai.in" target="_blank" rel="noopener noreferrer" class="project-link">
-          Access Labs →
-        </a>
-      </div>
-
+<section id="principles">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no"><b>06</b>Principles</div><div></div></div>
+    <p class="quote">Think like an attacker. Defend like a guardian. <span class="hl">Code like an architect.</span></p>
+    <div class="principles">
+      <div class="card reveal"><h3>Lessons, not trophies</h3><p>Every vulnerability is a lesson. Every exploit is an opportunity to strengthen defenses.</p></div>
+      <div class="card reveal" style="--d:1"><h3>Light on hidden threats</h3><p>Dark web reconnaissance isn’t about finding darkness — it’s about bringing light to what’s hidden.</p></div>
+      <div class="card reveal" style="--d:2"><h3>Amplify, don’t replace</h3><p>AI-assisted security isn’t replacing human intuition; it’s amplifying it.</p></div>
     </div>
+    <p class="sig reveal">Security isn’t a product, it’s a mindset. Stay curious. Stay vigilant.</p>
   </div>
 </section>
 
-
-      <div class="glass-card">
-        <h3 class="text-xl font-semibold mb-6 text-cyber flex items-center gap-2">
-          <span class="text-2xl">⚔️</span> Offensive Security & Bug Bounty
-        </h3>
-        <ul class="space-y-3 text-gray-400">
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Web Application & API Security Testing</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Authentication & Authorization Bypass</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Business Logic Flaws & Access Control Issues</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> OWASP Top 10 & OWASP API Top 10</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> CVE Analysis & Exploit Research</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Responsible Disclosure & Coordinated Vulnerability Reporting</li>
-        </ul>
-      </div>
-
-      <div class="glass-card">
-        <h3 class="text-xl font-semibold mb-6 text-cyber flex items-center gap-2">
-          <span class="text-2xl">🔍</span> Reconnaissance, OSINT & Dark Web Intelligence
-        </h3>
-        <ul class="space-y-3 text-gray-400">
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Advanced Recon, Enumeration & Asset Discovery</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Username, Domain, IP & Infrastructure OSINT</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Dark Web & Underground Forum Monitoring</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Leak Analysis & Breach Intelligence Correlation</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Threat Actor & Campaign Tracking</li>
-        </ul>
-      </div>
-
-      <div class="glass-card">
-        <h3 class="text-xl font-semibold mb-6 text-cyber flex items-center gap-2">
-          <span class="text-2xl">🤖</span> AI‑Driven & Advanced Security Research
-        </h3>
-        <ul class="space-y-3 text-gray-400">
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> LLM‑assisted Pentesting & Security Automation</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Agentic AI for Threat Monitoring & Intelligence Correlation</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> AI‑based Data Structuring & Analysis</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Honeypot Deployment & Attack Pattern Analysis</li>
-        </ul>
-      </div>
-
-      <div class="glass-card">
-        <h3 class="text-xl font-semibold mb-6 text-cyber flex items-center gap-2">
-          <span class="text-2xl">🛡️</span> Threat Intelligence & Blue Team Awareness
-        </h3>
-        <ul class="space-y-3 text-gray-400">
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> MITRE ATT&CK Framework</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Threat Modeling & Adversary Emulation</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> SIEM Analysis & Log Correlation</li>
-          <li class="flex items-start gap-2"><span class="text-neon mt-1">▸</span> Incident Detection & Threat Contextualization</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TECH STACK -->
-<section class="py-24 px-6 max-w-6xl mx-auto">
-  <h2 class="text-3xl md:text-4xl font-bold mb-8 text-neon flex items-center gap-3">
-    <span class="text-4xl">💻</span> Tech Stack & Tooling
-  </h2>
-  <div class="glass-card">
-    <div class="flex flex-wrap gap-3 items-center justify-center">
-      <img src="https://img.shields.io/badge/c-%2300599C.svg?style=for-the-badge&logo=c&logoColor=white" alt="C" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E" alt="JavaScript" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white" alt="Windows Terminal" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/bash_script-%23121011.svg?style=for-the-badge&logo=gnu-bash&logoColor=white" alt="Bash" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white" alt="PHP" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=Cloudflare&logoColor=white" alt="Cloudflare" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase" alt="Firebase" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/netlify-%23000000.svg?style=for-the-badge&logo=netlify&logoColor=%2300C7B7" alt="Netlify" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/WordPress-%23117AC9.svg?style=for-the-badge&logo=WordPress&logoColor=white" alt="WordPress" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/Streamlit-%23FE4B4B.svg?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/-React%20Query-FF4154?style=for-the-badge&logo=react%20query&logoColor=white" alt="React Query" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" alt="React" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" alt="React Native" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/apache-%23D42029.svg?style=for-the-badge&logo=apache&logoColor=white" alt="Apache" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white" alt="Nginx" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white" alt="Postgres" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white" alt="Canva" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white" alt="Figma" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=for-the-badge&logo=TensorFlow&logoColor=white" alt="TensorFlow" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/gitlab-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white" alt="GitLab" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/gitlab%20CI-%23181717.svg?style=for-the-badge&logo=gitlab&logoColor=white" alt="GitLab CI" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/openapiinitiative-%23000000.svg?style=for-the-badge&logo=openapiinitiative&logoColor=white" alt="OpenAPI" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/-Raspberry_Pi-C51A4A?style=for-the-badge&logo=Raspberry-Pi" alt="Raspberry Pi" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/splunk-%23000000.svg?style=for-the-badge&logo=splunk&logoColor=white" alt="Splunk" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/tampermonkey-%2300485B.svg?style=for-the-badge&logo=tampermonkey&logoColor=white" alt="Tampermonkey" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/tor-%237E4798.svg?style=for-the-badge&logo=tor-project&logoColor=white" alt="Tor" class="h-10 tech-badge">
-      <img src="https://img.shields.io/badge/wireguard-%2388171A.svg?style=for-the-badge&logo=wireguard&logoColor=white" alt="WireGuard" class="h-10 tech-badge">
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="py-24 px-6 bg-slate-950 reveal">
-  <div class="max-w-5xl mx-auto">
-    <h2 class="section-title">
-      <span class="text-4xl">📬</span> Get In Touch
-    </h2>
-    
-    <div class="max-w-3xl mx-auto">
-      <div class="glass-card text-center mb-8">
-        <p class="text-gray-300 text-lg mb-6 leading-relaxed">
-          Available for professional security engagements, vulnerability research collaborations, 
-          and coordinated disclosure programs. Specialized in offensive security, threat intelligence, and advanced penetration testing.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a href="https://www.linkedin.com/in/sagnik-saha-7ba227237/" target="_blank" class="social-btn" title="LinkedIn" rel="noopener noreferrer">
-            <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white&style=for-the-badge" alt="LinkedIn" class="h-12">
-          </a>
-          <a href="https://github.com/ScriptKiddie913" target="_blank" class="social-btn" title="GitHub" rel="noopener noreferrer">
-            <img src="https://img.shields.io/badge/GitHub-%23121011.svg?logo=github&logoColor=white&style=for-the-badge" alt="GitHub" class="h-12">
-          </a>
-          <a href="https://app.hackthebox.com/users/2003556" target="_blank" class="social-btn" title="HackTheBox" rel="noopener noreferrer">
-            <img src="https://img.shields.io/badge/HackTheBox-Profile-000?style=for-the-badge&logo=hackthebox&logoColor=white" alt="HackTheBox" class="h-12">
-          </a>
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-no"><b>07</b>Contact</div><h2 class="reveal">Let’s talk about what you’re <em class="serif">defending.</em></h2></div>
+    <div class="contact-grid">
+      <div></div>
+      <div class="contact-copy reveal">
+        <p>Available for professional security engagements, vulnerability research collaborations and coordinated disclosure programs.</p>
+        <div class="socials">
+          <a href="https://github.com/ScriptKiddie913" target="_blank" rel="noopener noreferrer">GitHub<span>ScriptKiddie913</span></a>
+          <a href="https://www.linkedin.com/in/sagnik-saha-7ba227237/" target="_blank" rel="noopener noreferrer">LinkedIn<span>sagnik-saha</span></a>
+          <a href="https://app.hackthebox.com/users/2003556" target="_blank" rel="noopener noreferrer">HackTheBox<span>#2003556</span></a>
+          <a href="https://sotanikai.in" target="_blank" rel="noopener noreferrer">SoTaNik_AI<span>sotanikai.in</span></a>
         </div>
       </div>
-
-      <!-- Contact Form -->
-      <div class="glass-card">
-        <h3 class="text-2xl font-bold text-cyber mb-6 font-display text-center">Professional Inquiry</h3>
-        <form id="contactForm" class="space-y-5">
-          <div>
-            <label for="name" class="block text-gray-300 mb-2 font-semibold text-sm uppercase tracking-wide">Name *</label>
-            <input type="text" id="name" name="name" required placeholder="Your name"
-              class="w-full px-4 py-3 bg-slate-800/50 border-2 border-cyan-500/30 rounded-md text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-0 transition-colors">
-          </div>
-          
-          <div>
-            <label for="email" class="block text-gray-300 mb-2 font-semibold text-sm uppercase tracking-wide">Email *</label>
-            <input type="email" id="email" name="email" required placeholder="your.email@example.com"
-              class="w-full px-4 py-3 bg-slate-800/50 border-2 border-cyan-500/30 rounded-md text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-0 transition-colors">
-          </div>
-          
-          <div>
-            <label for="subject" class="block text-gray-300 mb-2 font-semibold text-sm uppercase tracking-wide">Subject *</label>
-            <input type="text" id="subject" name="subject" required placeholder="Brief subject line"
-              class="w-full px-4 py-3 bg-slate-800/50 border-2 border-cyan-500/30 rounded-md text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-0 transition-colors">
-          </div>
-          
-          <div>
-            <label for="message" class="block text-gray-300 mb-2 font-semibold text-sm uppercase tracking-wide">Message *</label>
-            <textarea id="message" name="message" rows="6" required placeholder="Describe your inquiry or project requirements..."
-              class="w-full px-4 py-3 bg-slate-800/50 border-2 border-cyan-500/30 rounded-md text-white placeholder-gray-400 focus:border-cyan-400 focus:outline-none focus:ring-0 transition-colors resize-none"></textarea>
-          </div>
-          
-          <button type="submit" class="neon-btn w-full text-lg">
-            <span id="btnText">⚡ Send Secure Message</span>
-          </button>
-          
-          <div class="transmission-line" id="transmissionLine"></div>
-          
-          <div id="formStatus" class="hidden mt-4 p-4 rounded-lg text-center font-semibold text-sm font-mono uppercase tracking-widest"></div>
-        </form>
-      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name"></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+        </div>
+        <div class="field"><label for="subject">Subject</label><input id="subject" name="subject" type="text" required placeholder="What’s this about?"></div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="Scope, timeline, or the problem you’re trying to solve."></textarea></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="send">
+          <button class="btn btn-primary" id="sendBtn" type="submit"><span id="btnText">Send message</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+          <div class="live" id="live" role="status" aria-live="polite"><canvas id="liveOrb" data-orb="breathing" data-preset="20" data-px="20" aria-hidden="true"></canvas><span id="liveText">All fields are required.</span></div>
+        </div>
+      </form>
     </div>
   </div>
 </section>
+</main>
 
-<!-- GITHUB STATS -->
-<section class="py-24 px-6 max-w-6xl mx-auto reveal">
-  <h2 class="section-title">
-    <span class="text-4xl">📊</span> GitHub Activity & Metrics
-  </h2>
-  <div class="glass-card">
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      <div class="flex justify-center">
-        <img src="https://github-readme-stats.vercel.app/api?username=ScriptKiddie913&theme=dark&hide_border=true&include_all_commits=false&count_private=false&bg_color=071520&title_color=00ffd5&text_color=9aa7ad&icon_color=0aff9d" alt="GitHub stats" class="rounded-lg">
-      </div>
-      <div class="flex justify-center">
-        <img src="https://nirzak-streak-stats.vercel.app/?user=ScriptKiddie913&theme=dark&hide_border=true&background=071520&ring=00ffd5&fire=0aff9d&currStreakLabel=00ffd5&sideLabels=9aa7ad&dates=9aa7ad" alt="Streak stats" class="rounded-lg">
-      </div>
-      <div class="flex justify-center md:col-span-2 lg:col-span-1">
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ScriptKiddie913&theme=dark&hide_border=true&include_all_commits=false&count_private=false&layout=compact&bg_color=071520&title_color=00ffd5&text_color=9aa7ad" alt="Top languages" class="rounded-lg">
-      </div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><b>Sagnik Saha</b><p>Cybersecurity researcher · Bug bounty hunter · OSINT · Founder, SoTaNik_AI. Committed to ethical hacking, responsible disclosure and a safer digital world.</p></div>
+      <nav aria-label="Footer"><a href="#about">About</a><a href="#work">Work</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
     </div>
-  </div>
-</section>
-
-<!-- TERMINAL PHILOSOPHY -->
-<section class="py-24 px-6 bg-slate-950 reveal">
-  <div class="max-w-4xl mx-auto">
-    <h2 class="section-title">
-      <span class="text-4xl">⚡</span> Philosophy & Approach
-    </h2>
-    <div class="terminal">
-      <div class="terminal-content">
-        <p><span class="text-cyber">sagnik@kali</span>:<span class="text-neon">~</span>$ cat manifesto.txt</p>
-        <p class="mt-4">> <span class="text-cyber">Think like an attacker. Defend like a guardian. Code like an architect.</span></p>
-        <p class="mt-2">> Every vulnerability is a lesson. Every exploit is an opportunity to strengthen defenses.</p>
-        <p class="mt-2">> Dark web reconnaissance isn't about finding darkness—it's about bringing light to hidden threats.</p>
-        <p class="mt-2">> AI-assisted security isn't replacing human intuition; it's amplifying it.</p>
-        <p class="mt-4 text-gray-400 italic">// Committed to ethical hacking, responsible disclosure, and making the digital world safer</p>
-        <p class="mt-6 text-gray-500">---</p>
-        <p class="mt-2 text-gray-400">"Security isn't a product, it's a mindset. Stay curious. Stay vigilant."</p>
-        <span class="typing-cursor"></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="py-12 text-center border-t border-gray-800 bg-darkbg">
-  <div class="max-w-6xl mx-auto px-6">
-    <p class="font-display text-2xl font-bold text-neon mb-3">Sagnik Saha</p>
-    <p class="text-gray-500 font-mono text-sm mb-2">
-      © 2026 Sagnik Saha | disavowed913 | ScriptKiddie913
-    </p>
-    <p class="text-gray-600 text-xs mb-4">
-      Cybersecurity Researcher • Bug Bounty Hunter • Dark Web Recon Specialist • OSINT Expert
-    </p>
-    <p class="text-gray-600 text-xs mb-4">
-      Mobile App Pentesting • Network Security • AI-Driven Security Analysis
-    </p>
-    <p class="text-gray-700 text-xs mt-4">
-      Built with precision, secured by design, powered by curiosity
-    </p>
+    <div class="fine"><span>© 2026 Sagnik Saha · disavowed913 · ScriptKiddie913</span><span>Orbs by thinking-orbs (MIT)</span></div>
   </div>
 </footer>
 
-<!-- JavaScript -->
-<script>
-  // Mobile menu toggle
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  
-  if (mobileMenuBtn && mobileMenu) {
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-  }
+<nav class="dock" aria-label="Sections"><a href="#top" data-label="Home" aria-label="Home"><svg class="icon"><use href="#i-home"/></svg></a><a href="#about" data-label="About" aria-label="About"><svg class="icon"><use href="#i-user"/></svg></a><a href="#work" data-label="Work" aria-label="Work"><svg class="icon"><use href="#i-layers"/></svg></a><a href="#experience" data-label="Experience" aria-label="Experience"><svg class="icon"><use href="#i-briefcase"/></svg></a><a href="#credentials" data-label="Credentials" aria-label="Credentials"><svg class="icon"><use href="#i-award"/></svg></a><a href="#stack" data-label="Stack" aria-label="Stack"><svg class="icon"><use href="#i-cpu"/></svg></a><a href="#contact" data-label="Contact" aria-label="Contact"><svg class="icon"><use href="#i-mail"/></svg></a></nav>
 
-  // Smooth scroll for anchor links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-        // Close mobile menu if open
-        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-          mobileMenu.classList.add('hidden');
-        }
-      }
-    });
-  });
+<div class="cmd" id="cmd" role="dialog" aria-modal="true" aria-label="Command menu">
+  <div class="cmd-box">
+    <div class="cmd-in"><svg class="icon"><use href="#i-search"/></svg><input id="cmdInput" type="text" placeholder="Jump to a section or link…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmdList"><kbd>Esc</kbd></div>
+    <ul class="cmd-list" id="cmdList" role="listbox"></ul>
+    <div class="cmd-foot"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
+  </div>
+</div>
 
-  // Intersection Observer for scroll animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-      }
-    });
-  }, observerOptions);
-
-  // Observe all reveal sections for fade-in effect
-  document.querySelectorAll('.reveal').forEach(section => {
-    observer.observe(section);
-  });
-
-  // Navbar scroll effect
-  let lastScroll = 0;
-  const nav = document.querySelector('nav');
-  
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll <= 0) {
-      nav.classList.remove('scroll-up');
-      return;
-    }
-    
-    if (currentScroll > lastScroll && !nav.classList.contains('scroll-down')) {
-      // Scroll Down
-      nav.classList.remove('scroll-up');
-      nav.classList.add('scroll-down');
-    } else if (currentScroll < lastScroll && nav.classList.contains('scroll-down')) {
-      // Scroll Up
-      nav.classList.remove('scroll-down');
-      nav.classList.add('scroll-up');
-    }
-    lastScroll = currentScroll;
-  });
-
-  // Parallax effect for particles
-  window.addEventListener('mousemove', (e) => {
-    const particles = document.querySelectorAll('.particle');
-    const x = e.clientX / window.innerWidth;
-    const y = e.clientY / window.innerHeight;
-    
-    particles.forEach((particle, index) => {
-      const speed = (index + 1) * 0.5;
-      const xOffset = (x - 0.5) * speed * 20;
-      const yOffset = (y - 0.5) * speed * 20;
-      particle.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
-    });
-  });
-
-  // Contact form submission
-  const contactForm = document.getElementById('contactForm');
-  const formStatus = document.getElementById('formStatus');
-  const btnText = document.getElementById('btnText');
-  const transmissionLine = document.getElementById('transmissionLine');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      // Get form data
-      const formData = {
-        name: document.getElementById('name').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        subject: document.getElementById('subject').value.trim(),
-        message: document.getElementById('message').value.trim()
-      };
-
-      // Disable submit button
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
-      submitBtn.disabled = true;
-      btnText.textContent = 'ESTABLISHING SECURE UPLINK...';
-      formStatus.classList.add('hidden');
-      contactForm.classList.add('sending');
-
-      try {
-        // Send to serverless function
-        const response = await fetch('/api/send-email', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(formData)
-        });
-
-        const result = await response.json();
-
-        if (response.ok) {
-          // Success
-          formStatus.textContent = '✅ TRANSMISSION COMPLETE: Secure message delivered to operations.';
-          formStatus.className = 'mt-4 p-4 rounded-lg text-center font-semibold bg-green-900/40 border border-green-500/50 text-green-300 backdrop-blur-sm text-sm font-mono uppercase tracking-widest';
-          formStatus.classList.remove('hidden');
-          
-          // Reset form
-          contactForm.reset();
-        } else {
-          // Error from server
-          throw new Error(result.error || 'Uplink failed');
-        }
-      } catch (error) {
-        console.error('Form submission error:', error);
-        formStatus.textContent = '❌ UPLINK FAILED: Secure mail delivery failed. Please retry transmission.';
-        formStatus.className = 'mt-4 p-4 rounded-lg text-center font-semibold bg-red-900/40 border border-red-500/50 text-red-300 backdrop-blur-sm text-sm font-mono uppercase tracking-widest';
-        formStatus.classList.remove('hidden');
-      } finally {
-        // Re-enable submit button
-        submitBtn.disabled = false;
-        btnText.textContent = '⚡ Send Secure Message';
-        contactForm.classList.remove('sending');
-      }
-    });
-  }
-</script>
-
+<script src="/assets/orbs.js"></script>
+<script src="/assets/site.js"></script>
+<script>if(!/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)){var k=document.getElementById('kbdHint');if(k)k.textContent='Ctrl K'}</script>
 </body>
 </html>
