@@ -55,7 +55,7 @@ export default function ContactSection() {
       setSubject('')
       setMessage('')
       setLiveTone('ok')
-      setLiveText('Message delivered. I’ll reply soon.')
+      setLiveText('Message delivered. Expect a reply soon.')
       setOrbState('breathing')
     } catch {
       setLiveTone('err')
@@ -70,8 +70,8 @@ export default function ContactSection() {
     <section id="contact" className="py-24 sm:py-32">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
         <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 lg:gap-10 mb-14 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-dim lg:pt-3.5">
-            <b className="text-ember font-medium mr-2">07</b>Contact
+          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember lg:pt-3.5">
+            Contact
           </div>
           <h2 className="font-medium text-[clamp(30px,4.2vw,56px)] leading-[1.06] tracking-[-0.03em] max-w-[860px] text-bone">
             Let’s talk about what you’re{' '}
@@ -84,8 +84,8 @@ export default function ContactSection() {
 
           <div>
             <p className="text-muted text-[17px] mb-7 leading-relaxed">
-              Available for professional security engagements, vulnerability research
-              collaborations and coordinated disclosure programs.
+              Available for security engineering, vulnerability research collaborations, and
+              coordinated disclosure programs.
             </p>
 
             <div className="border-t border-bone/[0.08]">
@@ -93,8 +93,8 @@ export default function ContactSection() {
                 <a
                   key={link.name}
                   href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                  rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
                   className="flex justify-between items-center py-4 border-b border-bone/[0.08] font-medium text-bone hover:text-ember hover:pl-1.5 transition-all"
                 >
                   <span>{link.name}</span>
@@ -109,7 +109,7 @@ export default function ContactSection() {
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="relative border border-bone/[0.08] rounded-[20px] bg-surface p-6 sm:p-8 grid gap-4.5 gap-y-5"
+            className="relative border border-bone/[0.08] rounded-[20px] bg-surface p-6 sm:p-8 grid gap-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -207,16 +207,17 @@ export default function ContactSection() {
                 preset="silver"
                 theme="dark"
                 innerShadow
-                strength={0.9}
+                strength={0.75}
+                disableGlow
                 reflectionTargets={[statusRef]}
               >
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2.5 min-w-[170px] px-5 py-3.5 rounded-[12px] font-medium text-[15px] bg-bone text-[#15110e] hover:bg-white disabled:opacity-60 disabled:cursor-progress transition-colors"
+                  className="inline-flex items-center justify-center gap-2.5 min-w-[170px] px-5 py-3.5 rounded-[12px] font-medium text-[15px] text-bone hover:text-white disabled:opacity-60 disabled:cursor-progress transition-colors"
                 >
                   <span>{submitting ? 'Sending…' : 'Send message'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-4 h-4 text-ember" />
                 </button>
               </MetalFx>
 

@@ -16,11 +16,9 @@ import PrinciplesSection from './components/PrinciplesSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 import FloatingDock from './components/FloatingDock'
-import CommandMenu from './components/CommandMenu'
 
 export default function HomePage() {
   const [isLoading, setIsLoading] = useState(true)
-  const [commandOpen, setCommandOpen] = useState(false)
 
   useEffect(() => {
     setCursorLightConfig({ cursor: false })
@@ -39,7 +37,7 @@ export default function HomePage() {
         Skip to content
       </a>
 
-      <Navbar onOpenCommandMenu={() => setCommandOpen(true)} />
+      <Navbar />
 
       <main>
         <HeroSection />
@@ -55,12 +53,6 @@ export default function HomePage() {
 
       <Footer />
       <FloatingDock />
-
-      <CommandMenu
-        open={commandOpen}
-        onOpen={() => setCommandOpen(true)}
-        onClose={() => setCommandOpen(false)}
-      />
     </div>
   )
 }

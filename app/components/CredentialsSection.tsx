@@ -8,8 +8,8 @@ export default function CredentialsSection() {
     <section id="credentials" className="py-24 sm:py-32">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
         <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 lg:gap-10 mb-14 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-dim lg:pt-3.5">
-            <b className="text-ember font-medium mr-2">05</b>Credentials
+          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember lg:pt-3.5">
+            Credentials
           </div>
           <h2 className="font-medium text-[clamp(30px,4.2vw,56px)] leading-[1.06] tracking-[-0.03em] max-w-[860px] text-bone">
             Verified across{' '}

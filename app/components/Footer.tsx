@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import { MetalText } from 'metal-fx'
 
 export default function Footer() {
@@ -7,18 +8,26 @@ export default function Footer() {
     <footer className="border-t border-bone/[0.08] pt-14 pb-16 md:pb-32">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
         <div className="flex justify-between gap-8 flex-wrap items-end">
-          <div>
-            <MetalText
-              font="500 22px/1.2 Inter, sans-serif"
-              color="#ece5db"
-              theme="dark"
-            >
-              Sagnik Saha
-            </MetalText>
-            <p className="text-dim text-[13.5px] mt-1.5 max-w-[520px]">
-              Cybersecurity Researcher · AI Systems Engineer · Founder, SoTaNik_AI.
-              Kolkata, India · sagnik@sotanikai.in
-            </p>
+          <div className="flex items-center gap-4">
+            <Image
+              src="/logo.png"
+              alt="disavowed913 logo"
+              width={44}
+              height={44}
+              className="w-11 h-11 rounded-xl object-cover object-top border border-bone/15 shrink-0"
+            />
+            <div>
+              <MetalText
+                font="500 22px/1.2 Inter, sans-serif"
+                color="#ece5db"
+                theme="dark"
+              >
+                Sagnik Saha
+              </MetalText>
+              <p className="text-dim text-[13.5px] mt-1 max-w-[520px]">
+                Cybersecurity Researcher · AI Systems Engineer · Founder, SoTaNik_AI.
+              </p>
+            </div>
           </div>
 
           <nav
@@ -45,7 +54,7 @@ export default function Footer() {
 
         <div className="mt-9 pt-6 border-t border-bone/[0.08] font-mono text-xs text-dim flex justify-between gap-4 flex-wrap">
           <span>© 2026 Sagnik Saha · disavowed913 · ScriptKiddie913</span>
-          <span>Built in React &amp; TypeScript</span>
+          <span>Kolkata, India · sagnik@sotanikai.in</span>
         </div>
       </div>
     </footer>

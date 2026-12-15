@@ -48,8 +48,8 @@ export default function PrinciplesSection() {
     <section id="principles" className="py-24 sm:py-32">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
         <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 lg:gap-10 mb-14 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-dim lg:pt-3.5">
-            <b className="text-ember font-medium mr-2">06</b>Principles
+          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember lg:pt-3.5">
+            Principles
           </div>
           <div />
         </div>

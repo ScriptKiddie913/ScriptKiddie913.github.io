@@ -8,8 +8,8 @@ export default function StackSection() {
     <section id="stack" className="py-24 sm:py-32">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
         <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 lg:gap-10 mb-14 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-dim lg:pt-3.5">
-            <b className="text-ember font-medium mr-2">04</b>Stack
+          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember lg:pt-3.5">
+            Stack
           </div>
           <h2 className="font-medium text-[clamp(30px,4.2vw,56px)] leading-[1.06] tracking-[-0.03em] max-w-[860px] text-bone">
             Operational tooling &amp;{' '}
@@ -23,16 +23,16 @@ export default function StackSection() {
               <h3 className="font-medium text-[17px] tracking-tight text-bone mb-4">
                 {group.title}
               </h3>
-              <div className="flex flex-wrap gap-2">
+              <ul className="grid gap-1.5 font-mono text-[12.5px] text-muted">
                 {group.items.map((item) => (
-                  <span
+                  <li
                     key={item}
-                    className="font-mono text-[12px] font-medium text-muted px-2.5 py-1.5 rounded-lg bg-bone/[0.05]"
+                    className="relative pl-3.5 before:content-[''] before:absolute before:left-0 before:top-[0.65em] before:w-1.5 before:h-px before:bg-dim"
                   >
                     {item}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </SpotlightCard>
           ))}
         </div>

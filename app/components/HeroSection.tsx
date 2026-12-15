@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { ThinkingOrb, type OrbState } from 'thinking-orbs'
 import { BorderBeam } from 'border-beam'
-import { MetalFx, MetalBadge, useMetalBend } from 'metal-fx'
+import { MetalFx, useMetalBend } from 'metal-fx'
 import { CONSOLE_STEPS } from '../data/portfolio'
 
 function RollingNumber({ value, suffix = '' }: { value: string; suffix?: string }) {
@@ -226,7 +226,7 @@ export default function HeroSection() {
     ? 'breathing'
     : CONSOLE_STEPS[Math.min(activeStep, CONSOLE_STEPS.length - 1)].orbState
   const currentStatusText = completedAll
-    ? 'Brief ready — awaiting review'
+    ? 'Endpoint secured — ontology updated'
     : CONSOLE_STEPS[Math.min(activeStep, CONSOLE_STEPS.length - 1)].statusText
 
   return (
@@ -271,17 +271,17 @@ export default function HeroSection() {
             </div>
 
             <h1 className="font-medium text-[clamp(38px,5.1vw,72px)] leading-[1.03] tracking-[-0.035em] text-bone">
-              Offensive security &amp; AI systems,{' '}
+              Offensive security &amp; autonomous agents,{' '}
               <em className="font-serif italic font-normal text-ember tracking-[-0.01em]">
-                built to adapt.
+                grounded in ontology.
               </em>
             </h1>
 
             <p className="mt-7 max-w-[580px] text-[18px] leading-[1.65] text-muted">
               Cybersecurity researcher, AI systems engineer, and founder of{' '}
-              <strong className="text-bone font-medium">SoTaNik_AI</strong>. Designing
-              local-first security tooling, autonomous defense systems, and threat intelligence
-              platforms — backed by a{' '}
+              <strong className="text-bone font-medium">SoTaNik_AI</strong>. Architecting
+              local-first defense agents, causal memory ontologies, and adversarial tooling —
+              backed by a{' '}
               <strong className="text-bone font-medium">confirmed P1 disclosure to NASA</strong>.
             </p>
 
@@ -290,16 +290,17 @@ export default function HeroSection() {
                 ref={primaryCtaRef}
                 preset="silver"
                 theme="dark"
-                strength={0.85}
+                strength={0.75}
                 innerShadow
+                disableGlow
                 reflectionTargets={[secondaryCtaRef]}
               >
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-[12px] font-medium text-[15px] bg-bone text-[#15110e] hover:bg-white transition-colors"
+                  className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-[12px] font-medium text-[15px] text-bone hover:text-white transition-colors"
                 >
                   <span>Start a conversation</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-4 h-4 text-ember" />
                 </a>
               </MetalFx>
 
@@ -356,7 +357,7 @@ export default function HeroSection() {
           >
             <aside
               ref={consoleRef}
-              aria-label="Autonomous defense pipeline"
+              aria-label="Chakravyu and AiBrain pipeline"
               className="relative rounded-[20px] border border-bone/[0.16] bg-gradient-to-b from-surface-2/90 to-obsidian-elevated/95 backdrop-blur-lg shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)] overflow-hidden"
             >
               <div className="flex items-center gap-3.5 px-4 py-4 border-b border-bone/[0.08]">
@@ -369,7 +370,7 @@ export default function HeroSection() {
                 />
                 <div className="flex-1 min-w-0">
                   <b className="block font-medium text-[15px] tracking-tight text-bone">
-                    sotanik-pipeline
+                    chakravyu-core
                   </b>
                   <small
                     aria-live="polite"
@@ -378,9 +379,9 @@ export default function HeroSection() {
                     {currentStatusText}
                   </small>
                 </div>
-                <MetalBadge theme="dark" strength={0.85} textColor="#0b0a09">
-                  Agent
-                </MetalBadge>
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-dim">
+                  Autonomous
+                </span>
               </div>
 
               <ol className="p-2.5 space-y-0.5">
@@ -427,8 +428,8 @@ export default function HeroSection() {
               </ol>
 
               <div className="flex justify-between gap-3 px-4 py-3 border-t border-bone/[0.08] font-mono text-[11.5px] text-dim">
-                <span>local-first architecture</span>
-                <span>autonomous · self-adapting</span>
+                <span>ontology + containment</span>
+                <span>no human in loop</span>
               </div>
             </aside>
           </BorderBeam>

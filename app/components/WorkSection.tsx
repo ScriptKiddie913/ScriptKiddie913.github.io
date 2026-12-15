@@ -5,7 +5,6 @@ import { ArrowUpRight } from 'lucide-react'
 import { ThinkingOrb } from 'thinking-orbs'
 import { BorderBeam } from 'border-beam'
 import { BotAvatar } from 'bot-avatars'
-import { MetalBadge } from 'metal-fx'
 import { AGENT_ROSTER, PROJECTS } from '../data/portfolio'
 import SpotlightCard from './SpotlightCard'
 
@@ -20,11 +19,11 @@ export default function WorkSection() {
     <section id="work" className="py-24 sm:py-32">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
         <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 lg:gap-10 mb-14 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-dim lg:pt-3.5">
-            <b className="text-ember font-medium mr-2">02</b>Systems
+          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember lg:pt-3.5">
+            Systems
           </div>
           <h2 className="font-medium text-[clamp(30px,4.2vw,56px)] leading-[1.06] tracking-[-0.03em] max-w-[860px] text-bone">
-            Defense, intelligence, and{' '}
+            Defense, ontology, and{' '}
             <em className="font-serif italic font-normal text-muted">adversarial tooling.</em>
           </h2>
         </div>
@@ -69,23 +68,18 @@ export default function WorkSection() {
                           </h3>
                         </div>
                       </div>
-                      <MetalBadge theme="dark" strength={0.85} textColor="#0b0a09">
-                        Flagship
-                      </MetalBadge>
+                      <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+                        {project.status}
+                      </span>
                     </div>
 
                     <p className="text-muted text-[15.5px] leading-relaxed mb-6 flex-1">
                       {project.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-[11.5px] text-dim pt-4 border-t border-bone/[0.08]">
                       {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="font-mono text-[11.5px] font-medium text-muted px-2.5 py-1 rounded-md bg-bone/[0.05]"
-                        >
-                          {t}
-                        </span>
+                        <span key={t}>{t}</span>
                       ))}
                     </div>
                   </SpotlightCard>
@@ -127,8 +121,8 @@ export default function WorkSection() {
                         </h3>
                       </div>
 
-                      <div className="flex items-center gap-3 shrink-0">
-                        <span className="font-mono text-[11px] px-2.5 py-1 border border-bone/[0.14] rounded-full text-muted">
+                      <div className="flex items-center gap-4 shrink-0">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-dim">
                           {project.status}
                         </span>
                         {project.link && (
@@ -149,14 +143,9 @@ export default function WorkSection() {
                       {project.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-[11.5px] text-dim pt-4 border-t border-bone/[0.08]">
                       {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="font-mono text-[11.5px] font-medium text-muted px-2.5 py-1 rounded-md bg-bone/[0.05]"
-                        >
-                          {t}
-                        </span>
+                        <span key={t}>{t}</span>
                       ))}
                     </div>
                   </SpotlightCard>
@@ -166,21 +155,21 @@ export default function WorkSection() {
           })}
         </div>
 
-        {/* Autonomous Agent Units */}
+        {/* Chakravyu & SoTaNik_AI Working Agents */}
         <div className="mt-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.08em] text-ember mb-1">
-                SoTaNik_AI · Autonomous Units
+                Chakravyu &amp; SoTaNik_AI · Active Agents
               </p>
               <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-bone">
-                Active modules across the stack
+                Autonomous defense &amp; intelligence agents
               </h3>
             </div>
-            <p className="font-mono text-xs text-dim">Click any unit to toggle active state</p>
+            <p className="font-mono text-xs text-dim">Select an agent to activate</p>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {AGENT_ROSTER.map((bot) => {
               const isSelected = activeBotId === bot.id
               return (
@@ -197,7 +186,7 @@ export default function WorkSection() {
                     type="button"
                     onClick={() => setActiveBotId(bot.id)}
                     aria-pressed={isSelected}
-                    className={`w-full text-left editorial-card rounded-[16px] p-4 flex flex-col gap-2.5 transition-colors h-full ${
+                    className={`w-full text-left editorial-card rounded-[16px] p-4 flex flex-col gap-3 transition-colors h-full ${
                       isSelected ? 'border-ember/50 bg-surface-2' : ''
                     }`}
                   >
@@ -212,24 +201,24 @@ export default function WorkSection() {
                         interactive
                       />
                       <span
-                        className={`font-mono text-[10px] uppercase tracking-[0.05em] px-2 py-0.5 rounded ${
-                          isSelected
-                            ? 'text-ember bg-ember/15'
-                            : 'text-dim bg-bone/[0.04]'
+                        className={`font-mono text-[10.5px] uppercase tracking-[0.06em] ${
+                          isSelected ? 'text-ember' : 'text-dim'
                         }`}
                       >
-                        {isSelected ? 'Working' : 'Standby'}
+                        {bot.system}
                       </span>
                     </div>
 
                     <div>
-                      <div className="font-medium text-[14.5px] text-bone leading-snug">
+                      <div className="font-medium text-[15px] text-bone leading-snug">
                         {bot.name}
                       </div>
                       <div className="font-mono text-[11px] text-ember mt-0.5">
                         {bot.role}
                       </div>
-                      <p className="text-[12px] text-muted mt-1 leading-relaxed">{bot.task}</p>
+                      <p className="text-[12.5px] text-muted mt-1.5 leading-relaxed">
+                        {bot.task}
+                      </p>
                     </div>
                   </button>
                 </BorderBeam>
