@@ -63,43 +63,48 @@ export default function FloatingDock() {
   const handlePointerLeave = () => setScales({})
 
   return (
-    <nav
-      aria-label="Sections"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="flex fixed left-1/2 bottom-3 sm:bottom-5 -translate-x-1/2 z-40 items-end gap-1 sm:gap-1.5 p-1.5 sm:p-2 rounded-[18px] sm:rounded-[20px] frosted-panel max-w-[calc(100vw-20px)]"
+    <div
+      className="fixed inset-x-0 bottom-3 sm:bottom-5 z-50 flex justify-center px-3 pointer-events-none"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
-      {DOCK_ITEMS.map(({ id, href, label, Icon }) => {
-        const active = activeId === id
-        const scale = scales[id] ?? 1
-        return (
-          <a
-            key={id}
-            ref={(el) => {
-              itemRefs.current[id] = el
-            }}
-            href={href}
-            aria-label={label}
-            style={{
-              transform: `scale(${scale})`,
-              margin: scale > 1 ? `0 ${(scale - 1) * 10}px` : undefined,
-            }}
-            className={`group relative grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-[11px] sm:rounded-[13px] border origin-bottom transition-colors duration-200 ${
-              active
-                ? 'text-bone bg-bone/[0.1] border-bone/[0.18]'
-                : 'text-muted bg-white/[0.025] border-bone/[0.07] hover:text-bone hover:bg-bone/[0.08] hover:border-bone/[0.14]'
-            }`}
-          >
-            <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-            {active && (
-              <span className="absolute -bottom-1.5 w-1 h-1 rounded-full bg-ember" />
-            )}
-            <span className="pointer-events-none absolute bottom-[calc(100%+12px)] left-1/2 -translate-x-1/2 translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all font-mono text-[11.5px] font-medium px-2.5 py-1.5 rounded-lg bg-bone text-[#15110e] whitespace-nowrap">
-              {label}
-            </span>
-          </a>
-        )
-      })}
-    </nav>
+      <nav
+        aria-label="Sections"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="pointer-events-auto flex items-end gap-1 sm:gap-1.5 p-1.5 sm:p-2 rounded-[18px] sm:rounded-[20px] frosted-panel max-w-full"
+      >
+        {DOCK_ITEMS.map(({ id, href, label, Icon }) => {
+          const active = activeId === id
+          const scale = scales[id] ?? 1
+          return (
+            <a
+              key={id}
+              ref={(el) => {
+                itemRefs.current[id] = el
+              }}
+              href={href}
+              aria-label={label}
+              style={{
+                transform: `scale(${scale})`,
+                margin: scale > 1 ? `0 ${(scale - 1) * 10}px` : undefined,
+              }}
+              className={`group relative grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-[11px] sm:rounded-[13px] border origin-bottom transition-colors duration-200 shrink-0 ${
+                active
+                  ? 'text-bone bg-bone/[0.1] border-bone/[0.18]'
+                  : 'text-muted bg-white/[0.025] border-bone/[0.07] hover:text-bone hover:bg-bone/[0.08] hover:border-bone/[0.14]'
+              }`}
+            >
+              <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+              {active && (
+                <span className="absolute -bottom-1.5 w-1 h-1 rounded-full bg-ember" />
+              )}
+              <span className="pointer-events-none hidden sm:block absolute bottom-[calc(100%+12px)] left-1/2 -translate-x-1/2 translate-y-1 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all font-mono text-[11.5px] font-medium px-2.5 py-1.5 rounded-lg bg-bone text-[#15110e] whitespace-nowrap">
+                {label}
+              </span>
+            </a>
+          )
+        })}
+      </nav>
+    </div>
   )
 }

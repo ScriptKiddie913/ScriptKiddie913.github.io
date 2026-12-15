@@ -26,38 +26,41 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="min-h-screen text-bone relative isolate overflow-x-clip">
-      <BackgroundBackdrop />
+    <>
+      <div className="min-h-screen text-bone relative isolate overflow-x-clip">
+        <BackgroundBackdrop />
 
-      <AnimatePresence>
-        {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
-      </AnimatePresence>
+        <AnimatePresence>
+          {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+        </AnimatePresence>
 
-      <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-bone focus:text-obsidian"
-      >
-        Skip to content
-      </a>
+        <a
+          href="#about"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-bone focus:text-obsidian"
+        >
+          Skip to content
+        </a>
 
-      <Navbar />
+        <Navbar />
 
-      <main className="relative z-10">
-        <HeroSection />
-        <TechMarquee />
-        <AboutSection />
-        <WorkSection />
-        <ExperienceSection />
-        <StackSection />
-        <CredentialsSection />
-        <PrinciplesSection />
-        <ContactSection />
-      </main>
+        <main className="relative z-10">
+          <HeroSection />
+          <TechMarquee />
+          <AboutSection />
+          <WorkSection />
+          <ExperienceSection />
+          <StackSection />
+          <CredentialsSection />
+          <PrinciplesSection />
+          <ContactSection />
+        </main>
 
-      <div className="relative z-10">
-        <Footer />
+        <div className="relative z-10">
+          <Footer />
+        </div>
       </div>
+
       <FloatingDock />
-    </div>
+    </>
   )
 }
