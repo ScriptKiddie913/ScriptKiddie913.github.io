@@ -24,17 +24,18 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'Sagnik Saha — disavowed913 · Offensive security & agentic intelligence',
+  title: 'disavowed913',
   description:
-    'Sagnik Saha (disavowed913): cybersecurity researcher, bug bounty hunter and OSINT specialist. Founder of SoTaNik_AI, building agentic systems for threat intelligence and dark web reconnaissance.',
+    'Sagnik Saha (disavowed913) — Cybersecurity researcher, AI systems engineer, and founder of SoTaNik_AI.',
   metadataBase: new URL('https://disavowed913.me'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
-    title: 'Sagnik Saha — disavowed913',
-    description: 'Offensive security research, amplified by agents. Founder of SoTaNik_AI.',
+    title: 'disavowed913',
+    description:
+      'Cybersecurity researcher, AI systems engineer, and founder of SoTaNik_AI.',
     url: 'https://disavowed913.me/',
   },
 }

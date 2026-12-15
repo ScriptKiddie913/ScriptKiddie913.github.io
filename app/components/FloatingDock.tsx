@@ -84,10 +84,10 @@ export default function FloatingDock() {
               transform: `scale(${scale})`,
               margin: scale > 1 ? `0 ${(scale - 1) * 10}px` : undefined,
             }}
-            className={`group relative grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-[11px] sm:rounded-[13px] origin-bottom transition-colors duration-200 ${
+            className={`group relative grid place-items-center w-9 h-9 sm:w-11 sm:h-11 rounded-[11px] sm:rounded-[13px] border origin-bottom transition-colors duration-200 ${
               active
-                ? 'text-bone bg-bone/[0.08]'
-                : 'text-muted hover:text-bone hover:bg-bone/[0.08]'
+                ? 'text-bone bg-bone/[0.1] border-bone/[0.18]'
+                : 'text-muted bg-white/[0.025] border-bone/[0.07] hover:text-bone hover:bg-bone/[0.08] hover:border-bone/[0.14]'
             }`}
           >
             <Icon className="w-4 h-4 sm:w-5 sm:h-5" />

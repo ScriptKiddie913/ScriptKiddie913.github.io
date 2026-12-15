@@ -98,25 +98,6 @@ export default function HeroSection() {
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
-
-            <div className="flex flex-wrap gap-10 mt-10 pt-6 border-t border-bone/[0.08]">
-              <div>
-                <div className="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-bone">
-                  7
-                </div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-dim mt-1">
-                  Core systems
-                </div>
-              </div>
-              <div>
-                <div className="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-bone">
-                  13
-                </div>
-                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-dim mt-1">
-                  Credentials
-                </div>
-              </div>
-            </div>
           </div>
 
           <BorderBeam
