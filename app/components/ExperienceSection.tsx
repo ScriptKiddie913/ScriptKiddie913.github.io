@@ -1,49 +1,56 @@
 'use client'
 
 import { EDUCATION, EXPERIENCES } from '../data/portfolio'
-import SpotlightCard from './SpotlightCard'
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-24 sm:py-32">
-      <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
-        <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 lg:gap-10 mb-14 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember lg:pt-3.5">
-            Experience
+    <section id="experience" className="py-16 sm:py-22">
+      <div className="max-w-[1220px] mx-auto px-5 sm:px-7">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember mb-2">
+              Experience
+            </div>
+            <h2 className="font-medium text-[clamp(28px,3.6vw,46px)] leading-[1.08] tracking-[-0.03em] text-bone">
+              Field work,{' '}
+              <em className="font-serif italic font-normal text-muted">
+                engineering &amp; research.
+              </em>
+            </h2>
           </div>
-          <h2 className="font-medium text-[clamp(30px,4.2vw,56px)] leading-[1.06] tracking-[-0.03em] max-w-[860px] text-bone">
-            Field work,{' '}
-            <em className="font-serif italic font-normal text-muted">engineering &amp; research.</em>
-          </h2>
+          <p className="font-mono text-xs text-dim">
+            {EDUCATION.degree} · {EDUCATION.school} · CGPA {EDUCATION.cgpa}
+          </p>
         </div>
 
-        <div className="border-t border-bone/[0.08]">
+        <div className="frosted-panel rounded-[20px] divide-y divide-bone/[0.08]">
           {EXPERIENCES.map((item) => (
             <div
               key={`${item.org}-${item.role}`}
-              className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 lg:gap-10 py-8 border-b border-bone/[0.08]"
+              className="grid grid-cols-1 md:grid-cols-[160px_240px_1fr] gap-3 md:gap-8 p-6 sm:p-7 items-start"
             >
-              <div className="font-mono text-[13px] font-medium text-dim lg:pt-1.5">
+              <div className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-dim pt-1">
                 {item.when}
               </div>
 
               <div>
-                <h3 className="text-[clamp(20px,2vw,25px)] font-medium tracking-[-0.02em] text-bone">
-                  {item.role}
-                </h3>
-                <div className="text-ember font-medium mt-1">{item.org}</div>
+                <h3 className="text-lg font-medium text-bone leading-snug">{item.role}</h3>
+                <div className="text-ember text-sm font-medium mt-0.5">{item.org}</div>
                 {item.meta && (
-                  <div className="font-mono text-[12px] text-dim mt-2">{item.meta}</div>
+                  <div className="font-mono text-[11.5px] text-dim mt-1.5">{item.meta}</div>
                 )}
+              </div>
+
+              <div>
                 {item.summary && (
-                  <p className="mt-3.5 text-muted max-w-[720px]">{item.summary}</p>
+                  <p className="text-[15px] text-muted leading-relaxed">{item.summary}</p>
                 )}
                 {item.bullets && (
-                  <ul className="mt-3.5 grid gap-2 max-w-[720px]">
+                  <ul className={`grid gap-2 ${item.summary ? 'mt-3' : ''}`}>
                     {item.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="relative pl-6 text-muted text-[15.5px] before:content-[''] before:absolute before:left-0 before:top-[0.7em] before:w-2.5 before:h-px before:bg-ember"
+                        className="relative pl-5 text-[15px] text-muted leading-relaxed before:content-[''] before:absolute before:left-0 before:top-[0.72em] before:w-2.5 before:h-px before:bg-ember"
                       >
                         {bullet}
                       </li>
@@ -53,25 +60,21 @@ export default function ExperienceSection() {
               </div>
             </div>
           ))}
-        </div>
 
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-4 lg:gap-10 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-dim lg:pt-5">
-            Education
-          </div>
-          <SpotlightCard className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Education Row */}
+          <div className="grid grid-cols-1 md:grid-cols-[160px_240px_1fr] gap-3 md:gap-8 p-6 sm:p-7 items-center bg-white/[0.02] rounded-b-[20px]">
+            <div className="font-mono text-xs font-medium uppercase tracking-[0.06em] text-dim">
+              {EDUCATION.period}
+            </div>
             <div>
-              <h3 className="text-lg font-medium text-bone">{EDUCATION.degree}</h3>
-              <p className="text-ember text-sm font-medium mt-0.5">{EDUCATION.school}</p>
-              <p className="font-mono text-xs text-dim mt-1.5">{EDUCATION.location}</p>
+              <h3 className="text-lg font-medium text-bone leading-snug">{EDUCATION.degree}</h3>
+              <div className="text-ember text-sm font-medium mt-0.5">{EDUCATION.school}</div>
             </div>
-            <div className="sm:text-right shrink-0">
-              <div className="font-mono text-xs text-muted">{EDUCATION.period}</div>
-              <div className="font-mono text-sm font-medium text-bone mt-1">
-                CGPA {EDUCATION.cgpa}
-              </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-muted">
+              <span>{EDUCATION.location}</span>
+              <span className="font-mono text-bone font-medium">CGPA {EDUCATION.cgpa}</span>
             </div>
-          </SpotlightCard>
+          </div>
         </div>
       </div>
     </section>

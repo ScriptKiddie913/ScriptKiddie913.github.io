@@ -1,9 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { BorderBeam } from 'border-beam'
 import { PRINCIPLES } from '../data/portfolio'
-import SpotlightCard from './SpotlightCard'
 
 const QUOTE_WORDS: { text: string; highlight?: boolean }[] = [
   { text: 'Think' },
@@ -45,18 +43,15 @@ export default function PrinciplesSection() {
   }, [])
 
   return (
-    <section id="principles" className="py-24 sm:py-32">
-      <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
-        <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 lg:gap-10 mb-14 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember lg:pt-3.5">
-            Principles
-          </div>
-          <div />
+    <section id="principles" className="py-16 sm:py-22">
+      <div className="max-w-[1220px] mx-auto px-5 sm:px-7">
+        <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember mb-5">
+          Principles
         </div>
 
         <p
           ref={quoteRef}
-          className="text-[clamp(28px,4.4vw,60px)] leading-[1.12] tracking-[-0.035em] font-medium max-w-[1000px]"
+          className="text-[clamp(28px,4.2vw,56px)] leading-[1.12] tracking-[-0.035em] font-medium max-w-[1040px]"
         >
           {QUOTE_WORDS.map((word, index) => (
             <span key={`${word.text}-${index}`}>
@@ -72,30 +67,18 @@ export default function PrinciplesSection() {
           ))}
         </p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5 mt-14 sm:mt-16">
-          {PRINCIPLES.map((item, idx) => (
-            <BorderBeam
-              key={item.title}
-              size="md"
-              colorVariant={idx === 1 ? 'sunset' : 'mono'}
-              theme="dark"
-              borderRadius={18}
-              strength={0.45}
-              duration={4 + idx * 0.6}
-            >
-              <SpotlightCard className="p-7 h-full">
-                <h3 className="font-medium text-[18px] tracking-tight text-bone mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-muted text-[15.5px] leading-relaxed">
-                  {item.description}
-                </p>
-              </SpotlightCard>
-            </BorderBeam>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 pt-10 border-t border-bone/[0.08]">
+          {PRINCIPLES.map((item) => (
+            <div key={item.title}>
+              <h3 className="font-medium text-[18px] tracking-tight text-bone mb-2.5">
+                {item.title}
+              </h3>
+              <p className="text-muted text-[15px] leading-relaxed">{item.description}</p>
+            </div>
           ))}
         </div>
 
-        <p className="mt-12 font-serif italic text-[24px] text-muted">
+        <p className="mt-10 font-serif italic text-[22px] text-muted">
           Security isn’t a product, it’s a mindset. Stay curious. Stay vigilant.
         </p>
       </div>

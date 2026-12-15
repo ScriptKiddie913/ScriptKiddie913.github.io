@@ -67,55 +67,60 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-24 sm:py-32">
-      <div className="max-w-[1180px] mx-auto px-5 sm:px-7">
-        <div className="grid grid-cols-1 lg:grid-cols-[200px_1fr] gap-5 lg:gap-10 mb-14 items-start">
-          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember lg:pt-3.5">
+    <section id="contact" className="py-16 sm:py-22">
+      <div className="max-w-[1220px] mx-auto px-5 sm:px-7">
+        <div className="mb-8">
+          <div className="font-mono text-xs font-medium tracking-[0.08em] uppercase text-ember mb-2">
             Contact
           </div>
-          <h2 className="font-medium text-[clamp(30px,4.2vw,56px)] leading-[1.06] tracking-[-0.03em] max-w-[860px] text-bone">
+          <h2 className="font-medium text-[clamp(28px,3.6vw,46px)] leading-[1.08] tracking-[-0.03em] text-bone">
             Let’s talk about what you’re{' '}
             <em className="font-serif italic font-normal text-muted">defending.</em>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[200px_0.8fr_1.2fr] gap-8 lg:gap-10">
-          <div className="hidden lg:block" />
+        <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6">
+          <div className="frosted-panel rounded-[20px] p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <p className="text-muted text-[16px] leading-relaxed">
+                Available for security engineering, vulnerability research collaborations, and
+                coordinated disclosure programs.
+              </p>
 
-          <div>
-            <p className="text-muted text-[17px] mb-7 leading-relaxed">
-              Available for security engineering, vulnerability research collaborations, and
-              coordinated disclosure programs.
-            </p>
+              <div className="border-t border-bone/[0.08] mt-6">
+                {SOCIAL_LINKS.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+                    className="group flex justify-between items-center py-3.5 border-b border-bone/[0.08] font-medium text-bone hover:text-ember hover:pl-1.5 transition-all"
+                  >
+                    <span>{link.name}</span>
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-normal text-dim group-hover:text-bone transition-colors">
+                      <span>{link.handle}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
 
-            <div className="border-t border-bone/[0.08]">
-              {SOCIAL_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-                  rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                  className="flex justify-between items-center py-4 border-b border-bone/[0.08] font-medium text-bone hover:text-ember hover:pl-1.5 transition-all"
-                >
-                  <span>{link.name}</span>
-                  <span className="font-mono text-[12.5px] font-normal text-dim">
-                    {link.handle}
-                  </span>
-                </a>
-              ))}
+            <div className="font-mono text-xs text-dim">
+              Kolkata, WB, India · Responsive across IST &amp; UTC overlaps
             </div>
           </div>
 
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="relative border border-bone/[0.08] rounded-[20px] bg-surface p-6 sm:p-8 grid gap-y-5"
+            className="frosted-panel rounded-[20px] p-6 sm:p-8 grid gap-y-5"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-xs font-medium tracking-[0.05em] uppercase text-dim mb-2.5"
+                  className="block font-mono text-xs font-medium tracking-[0.05em] uppercase text-dim mb-2"
                 >
                   Name
                 </label>
@@ -128,14 +133,14 @@ export default function ContactSection() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full bg-black/30 border border-bone/[0.08] rounded-xl px-4 py-3.5 text-[15.5px] text-bone placeholder:text-[#564f49] focus:outline-none focus:border-ember/60 focus:bg-black/45 focus:ring-4 focus:ring-ember/15 transition-all"
+                  className="w-full frosted-subtle rounded-xl px-4 py-3 text-[15px] text-bone placeholder:text-[#685f57] focus:outline-none focus:border-ember/60 focus:ring-4 focus:ring-ember/15 transition-all"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono text-xs font-medium tracking-[0.05em] uppercase text-dim mb-2.5"
+                  className="block font-mono text-xs font-medium tracking-[0.05em] uppercase text-dim mb-2"
                 >
                   Email
                 </label>
@@ -148,7 +153,7 @@ export default function ContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full bg-black/30 border border-bone/[0.08] rounded-xl px-4 py-3.5 text-[15.5px] text-bone placeholder:text-[#564f49] focus:outline-none focus:border-ember/60 focus:bg-black/45 focus:ring-4 focus:ring-ember/15 transition-all"
+                  className="w-full frosted-subtle rounded-xl px-4 py-3 text-[15px] text-bone placeholder:text-[#685f57] focus:outline-none focus:border-ember/60 focus:ring-4 focus:ring-ember/15 transition-all"
                 />
               </div>
             </div>
@@ -156,7 +161,7 @@ export default function ContactSection() {
             <div>
               <label
                 htmlFor="contact-subject"
-                className="block font-mono text-xs font-medium tracking-[0.05em] uppercase text-dim mb-2.5"
+                className="block font-mono text-xs font-medium tracking-[0.05em] uppercase text-dim mb-2"
               >
                 Subject
               </label>
@@ -168,14 +173,14 @@ export default function ContactSection() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="What’s this about?"
-                className="w-full bg-black/30 border border-bone/[0.08] rounded-xl px-4 py-3.5 text-[15.5px] text-bone placeholder:text-[#564f49] focus:outline-none focus:border-ember/60 focus:bg-black/45 focus:ring-4 focus:ring-ember/15 transition-all"
+                className="w-full frosted-subtle rounded-xl px-4 py-3 text-[15px] text-bone placeholder:text-[#685f57] focus:outline-none focus:border-ember/60 focus:ring-4 focus:ring-ember/15 transition-all"
               />
             </div>
 
             <div>
               <label
                 htmlFor="contact-message"
-                className="block font-mono text-xs font-medium tracking-[0.05em] uppercase text-dim mb-2.5"
+                className="block font-mono text-xs font-medium tracking-[0.05em] uppercase text-dim mb-2"
               >
                 Message
               </label>
@@ -186,7 +191,7 @@ export default function ContactSection() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Scope, timeline, or the problem you’re trying to solve."
-                className="w-full min-h-[150px] bg-black/30 border border-bone/[0.08] rounded-xl px-4 py-3.5 text-[15.5px] text-bone placeholder:text-[#564f49] focus:outline-none focus:border-ember/60 focus:bg-black/45 focus:ring-4 focus:ring-ember/15 transition-all resize-y"
+                className="w-full min-h-[140px] frosted-subtle rounded-xl px-4 py-3 text-[15px] text-bone placeholder:text-[#685f57] focus:outline-none focus:border-ember/60 focus:ring-4 focus:ring-ember/15 transition-all resize-y"
               />
             </div>
 
@@ -237,7 +242,7 @@ export default function ContactSection() {
                   state={orbState}
                   size={20}
                   theme="dark"
-                  color="#e8643a"
+                  color="#e07b39"
                   aria-hidden="true"
                 />
                 <span>{liveText}</span>

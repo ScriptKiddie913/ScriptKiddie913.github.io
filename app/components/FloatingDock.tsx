@@ -67,7 +67,7 @@ export default function FloatingDock() {
       aria-label="Sections"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="hidden md:flex fixed left-1/2 bottom-5 -translate-x-1/2 z-40 items-end gap-1.5 p-2 rounded-[20px] bg-[#161412]/75 backdrop-blur-xl border border-bone/[0.16] shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)]"
+      className="hidden md:flex fixed left-1/2 bottom-5 -translate-x-1/2 z-40 items-end gap-1.5 p-2 rounded-[20px] frosted-panel"
     >
       {DOCK_ITEMS.map(({ id, href, label, Icon }) => {
         const active = activeId === id

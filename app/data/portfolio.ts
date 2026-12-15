@@ -2,18 +2,22 @@ import type { BotAvatarType } from 'bot-avatars'
 import type { OrbState } from 'thinking-orbs'
 
 export interface CompetencyArea {
+  id: string
   title: string
+  summary: string
+  botType: BotAvatarType
+  botColor: string
   items: string[]
 }
 
 export interface ProjectItem {
   id: string
   title: string
-  category: string
+  category: 'Defense' | 'Ontology' | 'Intelligence' | 'Red-Team' | 'Range'
   orbState: OrbState
-  featured?: boolean
   status: string
   description: string
+  architecture: string
   tech: string[]
   link?: {
     href: string
@@ -21,14 +25,13 @@ export interface ProjectItem {
   }
 }
 
-export interface AgentBot {
+export interface ChakravyuAgent {
   id: string
   name: string
   type: BotAvatarType
   role: string
-  task: string
+  responsibility: string
   color: string
-  system: string
 }
 
 export interface ExperienceItem {
@@ -84,47 +87,14 @@ export const MARQUEE_TOOLS: string[] = [
   'Apache Kafka',
 ]
 
-export const CONSOLE_STEPS: {
-  title: string
-  detail: string
-  orbState: OrbState
-  statusText: string
-}[] = [
-  {
-    title: 'Vajra · Endpoint Telemetry',
-    detail: 'Monitor entropy bursts & abnormal filesystem writes',
-    orbState: 'connecting',
-    statusText: 'Vajra listening…',
-  },
-  {
-    title: 'Naga · Behavioral Graph',
-    detail: 'Correlate process trees & privilege escalations',
-    orbState: 'searching',
-    statusText: 'Naga correlating…',
-  },
-  {
-    title: 'Kala · Memory Triage',
-    detail: 'Inspect volatile memory & payload artifacts',
-    orbState: 'working',
-    statusText: 'Kala analyzing…',
-  },
-  {
-    title: 'AiBrain · Ontology Sync',
-    detail: 'Link entities into persistent causal memory',
-    orbState: 'solving',
-    statusText: 'AiBrain indexing…',
-  },
-  {
-    title: 'Kavach · Containment',
-    detail: 'Isolate endpoint & terminate malicious execution',
-    orbState: 'composing',
-    statusText: 'Kavach enforcing…',
-  },
-]
-
 export const COMPETENCY_AREAS: CompetencyArea[] = [
   {
+    id: 'ontologies',
     title: 'Ontologies & Agentic Systems',
+    summary:
+      'Persistent knowledge graphs, causal dependency tracking, and multi-agent architectures engineered for deterministic autonomous security workflows.',
+    botType: 'clover',
+    botColor: '#d9a04e',
     items: [
       'Typed security ontologies, causal graphs & persistent agent memory',
       'Autonomous no-human-in-the-loop defense & mitigation loops',
@@ -133,7 +103,12 @@ export const COMPETENCY_AREAS: CompetencyArea[] = [
     ],
   },
   {
+    id: 'offensive',
     title: 'Offensive Security & Research',
+    summary:
+      'Adversarial testing across web, API, mobile, and red-team infrastructure — backed by coordinated disclosure of critical findings.',
+    botType: 'square',
+    botColor: '#e07b39',
     items: [
       'Web application, API & mobile security assessments',
       'Confirmed P1-severity vulnerability disclosure to NASA',
@@ -142,7 +117,12 @@ export const COMPETENCY_AREAS: CompetencyArea[] = [
     ],
   },
   {
+    id: 'ransomware',
     title: 'Ransomware Defense & Forensics',
+    summary:
+      'Endpoint behavioral telemetry, volatile memory triage, and automated kernel-level containment built to stop encryption campaigns early.',
+    botType: 'hexagon',
+    botColor: '#b8aea2',
     items: [
       'Real-time ransomware behavioral monitoring & automated containment',
       'Volatile memory analysis & malware reverse engineering',
@@ -151,7 +131,12 @@ export const COMPETENCY_AREAS: CompetencyArea[] = [
     ],
   },
   {
+    id: 'geospatial',
     title: 'Geospatial & Threat Intelligence',
+    summary:
+      'Correlating live maritime, aviation, and dark web telemetry against historical patterns to anticipate emerging infrastructure threats.',
+    botType: 'star',
+    botColor: '#d47952',
     items: [
       'Real-time maritime, aviation & news-derived threat mapping',
       'Automated dark web reconnaissance & dynamic query expansion',
@@ -161,16 +146,56 @@ export const COMPETENCY_AREAS: CompetencyArea[] = [
   },
 ]
 
+export const CHAKRAVYU_AGENTS: ChakravyuAgent[] = [
+  {
+    id: 'entropy-sentinel',
+    name: 'Entropy & File Watcher',
+    type: 'mech',
+    role: 'Filesystem & Encryption Sensor',
+    responsibility:
+      'Monitors rapid file modification bursts, anomalous entropy shifts, and shadow-copy tampering across endpoints.',
+    color: '#e07b39',
+  },
+  {
+    id: 'behavior-correlator',
+    name: 'Process Tree Correlator',
+    type: 'hexagon',
+    role: 'Behavioral Graph Agent',
+    responsibility:
+      'Links parent-child process anomalies, credential access attempts, and lateral execution chains in real time.',
+    color: '#b8aea2',
+  },
+  {
+    id: 'memory-analyst',
+    name: 'Volatile Memory Triage',
+    type: 'star',
+    role: 'Forensic Inspection Agent',
+    responsibility:
+      'Captures and analyzes volatile process memory and injected payload artifacts before runtime state clears.',
+    color: '#d9a04e',
+  },
+  {
+    id: 'containment-enforcer',
+    name: 'Automated Containment Guard',
+    type: 'square',
+    role: 'Endpoint Isolation Agent',
+    responsibility:
+      'Suspends malicious threads, revokes host network routes, and quarantines compromised endpoints automatically.',
+    color: '#ece5db',
+  },
+]
+
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'chakravyu',
     title: 'Chakravyu',
-    category: 'Ransomware Defense',
+    category: 'Defense',
     orbState: 'working',
-    featured: true,
-    status: 'Active',
+    status: 'Live',
     description:
-      'Multi-agent ransomware monitoring hub providing real-time detection, behavioral correlation, volatile memory triage, and automated containment across monitored endpoints.',
+      'Multi-agent ransomware monitoring hub providing real-time detection, behavioral analysis, volatile memory triage, and automated containment across monitored endpoints.',
+    architecture:
+      'Four coordinated agents handle filesystem entropy monitoring, process-tree correlation, memory inspection, and automated host isolation.',
     tech: [
       'YARA',
       'Sigma Rules',
@@ -185,16 +210,37 @@ export const PROJECTS: ProjectItem[] = [
       'Kubernetes',
       'Grafana',
     ],
+    link: {
+      href: 'https://chakravyu.sotanikai.in/',
+      label: 'chakravyu.sotanikai.in',
+    },
+  },
+  {
+    id: 'aibrain',
+    title: 'AiBrain',
+    category: 'Ontology',
+    orbState: 'connecting',
+    status: 'Live',
+    description:
+      'Persistent cognitive memory, semantic ontology graph, and cross-agent coordination platform — enabling grounded recall, causal impact analysis, and shared state across autonomous agents.',
+    architecture:
+      'Typed entity ontology, temporal memory graph, semantic + lexical hybrid retrieval, and cross-agent handoff protocol.',
+    tech: ['Ontology Graph', 'Causal Memory', 'RAG', 'Vector Search', 'Multi-Agent Sync'],
+    link: {
+      href: 'https://aibrain.disavowed913.in/',
+      label: 'aibrain.disavowed913.in',
+    },
   },
   {
     id: 'apex-fox',
     title: 'Apex Fox',
-    category: 'Autonomous Firewall',
+    category: 'Defense',
     orbState: 'solving',
-    featured: true,
     status: 'Active',
     description:
       'Self-learning, no-human-in-the-loop LLM firewall that autonomously detects and mitigates network threats in real time, eliminating reliance on static rule sets.',
+    architecture:
+      'Continuous packet inspection and Suricata/Zeek telemetry paired with local LLM policy synthesis over eBPF and nftables.',
     tech: [
       'LLM Agents',
       'LangChain',
@@ -212,23 +258,15 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'aibrain',
-    title: 'AiBrain',
-    category: 'Ontology & Memory',
-    orbState: 'connecting',
-    status: 'Active',
-    description:
-      'Persistent cognitive memory, semantic ontology graph, and cross-agent coordination engine — enabling grounded recall, causal impact analysis, and shared state across autonomous agents.',
-    tech: ['Ontology Graph', 'Causal Memory', 'RAG', 'Vector Search', 'Multi-Agent Sync'],
-  },
-  {
     id: 'perseus',
     title: 'Perseus',
-    category: 'Geospatial Intel',
+    category: 'Intelligence',
     orbState: 'searching',
     status: 'Active',
     description:
       'AI-powered geospatial intelligence platform for proactive defense, mapping real-time vessel, aircraft, and news-derived threats and correlating them against historical patterns.',
+    architecture:
+      'Streaming geospatial ingestion over PostGIS and Kafka with ML correlation models and live interactive map rendering.',
     tech: [
       'AI/ML Correlation',
       'GeoPandas',
@@ -245,11 +283,13 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'darkagent',
     title: 'DarkAgent',
-    category: 'Dark Web OSINT',
+    category: 'Intelligence',
     orbState: 'searching',
     status: 'Active',
     description:
       'LLM-assisted dark web scraping and OSINT system that dynamically expands search scope from arbitrary user queries and extracts indicators of compromise (IOCs).',
+    architecture:
+      'Tor-routed adaptive crawler with LLM query expansion, proxy rotation, and structured IOC indexing.',
     tech: [
       'LangChain',
       'Ollama',
@@ -266,11 +306,13 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'iliad',
     title: 'Iliad',
-    category: 'Red-Team C2',
+    category: 'Red-Team',
     orbState: 'working',
     status: 'Research',
     description:
       'Custom command-and-control (C2) framework built for red-team operations, featuring encrypted operator-implant communication and a modular payload architecture.',
+    architecture:
+      'Go-based operator server over mTLS/gRPC with malleable traffic profiles, encrypted channels, and cross-platform implant modules.',
     tech: [
       'Go',
       'TLS/mTLS',
@@ -287,11 +329,13 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'security-labs',
     title: 'SoTaNik_AI Security Labs',
-    category: 'Simulation Range',
+    category: 'Range',
     orbState: 'composing',
     status: 'Live',
     description:
       'Isolated offensive security research range for testing exploits, defensive agents, and adversarial techniques inside reproducible virtualized environments.',
+    architecture:
+      'Provisioned with Proxmox, Terraform, Ansible, pfSense segmentation, and WireGuard/OpenVPN access tunnels.',
     tech: [
       'Docker',
       'Linux',
@@ -307,83 +351,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
     link: {
       href: 'https://labs.sotanikai.in',
-      label: 'Access the labs',
+      label: 'labs.sotanikai.in',
     },
-  },
-]
-
-export const AGENT_ROSTER: AgentBot[] = [
-  {
-    id: 'chakravyu-vajra',
-    name: 'Vajra',
-    system: 'Chakravyu',
-    type: 'mech',
-    role: 'Process & Entropy Sentinel',
-    task: 'Watches endpoint file write velocity, entropy spikes, and shadow-copy tampering in real time.',
-    color: '#e8643a',
-  },
-  {
-    id: 'chakravyu-naga',
-    name: 'Naga',
-    system: 'Chakravyu',
-    type: 'hexagon',
-    role: 'Behavioral Correlation Agent',
-    task: 'Traces anomalous process trees, privilege escalations, and lateral execution chains.',
-    color: '#b8aea2',
-  },
-  {
-    id: 'chakravyu-kala',
-    name: 'Kala',
-    system: 'Chakravyu',
-    type: 'star',
-    role: 'Volatile Memory Analyst',
-    task: 'Performs automated memory triage and inspects suspicious payload artifacts before state evaporates.',
-    color: '#d47952',
-  },
-  {
-    id: 'chakravyu-kavach',
-    name: 'Kavach',
-    system: 'Chakravyu',
-    type: 'square',
-    role: 'Containment Enforcer',
-    task: 'Isolates compromised hosts, suspends encryption threads, and locks down lateral movement.',
-    color: '#8c8278',
-  },
-  {
-    id: 'aibrain-unit',
-    name: 'AiBrain',
-    system: 'Ontology Core',
-    type: 'clover',
-    role: 'Ontology & Causal Graph',
-    task: 'Connects threat entities, dependencies, and prior incident outcomes into persistent memory.',
-    color: '#c9a26d',
-  },
-  {
-    id: 'perseus-unit',
-    name: 'Perseus',
-    system: 'Geo Intel',
-    type: 'circle',
-    role: 'Geospatial Correlator',
-    task: 'Correlates live vessel, aircraft, and open-source threat feeds against historical patterns.',
-    color: '#d9b88f',
-  },
-  {
-    id: 'apexfox-unit',
-    name: 'Apex Fox',
-    system: 'Network Defense',
-    type: 'flower',
-    role: 'Autonomous Firewall',
-    task: 'Learns network traffic baselines and synthesizes real-time mitigation policies.',
-    color: '#a86448',
-  },
-  {
-    id: 'darkagent-unit',
-    name: 'DarkAgent',
-    system: 'Dark Web OSINT',
-    type: 'ghost',
-    role: 'Adaptive Recon Crawler',
-    task: 'Expands investigative scope dynamically across hidden services to extract leak indicators.',
-    color: '#ece5db',
   },
 ]
 
@@ -517,7 +486,7 @@ export const CERTIFICATION_GROUPS: CertificationGroup[] = [
       {
         name: 'CNSP — Network Security Practitioner (Merit)',
         issuer: 'The SecOps Group',
-        detail: 'ID: 10757209',
+        detail: '10757209',
       },
       {
         name: 'C-JMAP v2.0 — Junior Mobile App Pen Tester',
@@ -557,12 +526,12 @@ export const CERTIFICATION_GROUPS: CertificationGroup[] = [
       {
         name: 'Blue Team Junior Analyst (BTJA)',
         issuer: 'Security Blue Team',
-        detail: 'ID: 437075840',
+        detail: '437075840',
       },
       {
         name: 'ISO/IEC 27001:2022 Information Security Associate',
         issuer: 'Skillfront',
-        detail: 'ID: 95156658792412',
+        detail: '95156658792412',
       },
     ],
   },
@@ -602,6 +571,16 @@ export const SOCIAL_LINKS = [
     name: 'Email',
     handle: 'sagnik@sotanikai.in',
     href: 'mailto:sagnik@sotanikai.in',
+  },
+  {
+    name: 'Chakravyu',
+    handle: 'chakravyu.sotanikai.in',
+    href: 'https://chakravyu.sotanikai.in/',
+  },
+  {
+    name: 'AiBrain',
+    handle: 'aibrain.disavowed913.in',
+    href: 'https://aibrain.disavowed913.in/',
   },
   {
     name: 'GitHub',

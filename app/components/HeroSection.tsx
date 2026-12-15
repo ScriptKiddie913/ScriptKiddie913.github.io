@@ -1,79 +1,40 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Check } from 'lucide-react'
-import { ThinkingOrb, type OrbState } from 'thinking-orbs'
+import { useEffect, useRef } from 'react'
+import Image from 'next/image'
+import { ArrowUpRight } from 'lucide-react'
+import { ThinkingOrb } from 'thinking-orbs'
 import { BorderBeam } from 'border-beam'
 import { MetalFx, useMetalBend } from 'metal-fx'
-import { CONSOLE_STEPS } from '../data/portfolio'
 
-function RollingNumber({ value, suffix = '' }: { value: string; suffix?: string }) {
-  const [triggered, setTriggered] = useState(false)
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = containerRef.current
-    if (!el) return
-
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) {
-      setTriggered(true)
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setTriggered(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.5 }
-    )
-
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div
-      ref={containerRef}
-      className="flex font-sans font-medium text-[32px] sm:text-[40px] leading-none tracking-[-0.03em] tabular-nums text-bone"
-    >
-      {value.split('').map((digit, index) => (
-        <span key={`${digit}-${index}`} className="inline-block h-[1em] overflow-hidden">
-          <span
-            className="flex flex-col transition-transform duration-[1400ms] ease-editorial"
-            style={{
-              transitionDelay: `${index * 90}ms`,
-              transform: triggered ? `translateY(-${Number(digit)}em)` : 'translateY(0)',
-            }}
-          >
-            {Array.from({ length: 10 }, (_, n) => (
-              <span key={n} className="h-[1em] leading-none block">
-                {n}
-              </span>
-            ))}
-          </span>
-        </span>
-      ))}
-      {suffix && <span>{suffix}</span>}
-    </div>
-  )
-}
+const LIVE_DEPLOYMENTS = [
+  {
+    name: 'Chakravyu',
+    subtitle: 'Multi-agent ransomware detection & automated endpoint containment',
+    url: 'https://chakravyu.sotanikai.in/',
+    host: 'chakravyu.sotanikai.in',
+  },
+  {
+    name: 'AiBrain',
+    subtitle: 'Persistent cognitive memory, ontology graph & agent coordination',
+    url: 'https://aibrain.disavowed913.in/',
+    host: 'aibrain.disavowed913.in',
+  },
+  {
+    name: 'SoTaNik_AI Security Labs',
+    subtitle: 'Isolated exploit research & adversarial simulation range',
+    url: 'https://labs.sotanikai.in',
+    host: 'labs.sotanikai.in',
+  },
+]
 
 export default function HeroSection() {
   const fieldCanvasRef = useRef<HTMLCanvasElement>(null)
   const heroSectionRef = useRef<HTMLElement>(null)
-  const consoleRef = useRef<HTMLElement>(null)
   const primaryCtaRef = useRef<HTMLDivElement>(null)
   const secondaryCtaRef = useRef<HTMLAnchorElement>(null)
 
   useMetalBend(primaryCtaRef)
-
-  const [activeStep, setActiveStep] = useState(0)
-  const [completedAll, setCompletedAll] = useState(false)
-  const [consoleVisible, setConsoleVisible] = useState(true)
 
   useEffect(() => {
     const canvas = fieldCanvasRef.current
@@ -93,7 +54,7 @@ export default function HeroSection() {
     let visible = true
     let raf = 0
 
-    const gap = 30
+    const gap = 32
     const radius = 120
 
     const resize = () => {
@@ -115,7 +76,7 @@ export default function HeroSection() {
     const draw = () => {
       raf = 0
       ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = 'rgba(236, 229, 219, 0.34)'
+      ctx.fillStyle = 'rgba(236, 229, 219, 0.28)'
 
       for (const p of points) {
         const dx = p.x - mx
@@ -123,7 +84,7 @@ export default function HeroSection() {
         const d2 = dx * dx + dy * dy
         if (d2 < radius * radius && d2 > 0.01) {
           const d = Math.sqrt(d2)
-          const force = (1 - d / radius) * 3.2
+          const force = (1 - d / radius) * 3.0
           p.vx += (dx / d) * force
           p.vy += (dy / d) * force
         }
@@ -135,8 +96,8 @@ export default function HeroSection() {
         p.y += p.vy
 
         const lift = Math.min(1, Math.hypot(p.x - p.ox, p.y - p.oy) / 18)
-        ctx.globalAlpha = 0.5 + lift * 0.5
-        ctx.fillRect(p.x - 0.8, p.y - 0.8, 1.6 + lift * 1.2, 1.6 + lift * 1.2)
+        ctx.globalAlpha = 0.4 + lift * 0.5
+        ctx.fillRect(p.x - 0.8, p.y - 0.8, 1.5 + lift * 1.1, 1.5 + lift * 1.1)
       }
       ctx.globalAlpha = 1
 
@@ -187,53 +148,11 @@ export default function HeroSection() {
     }
   }, [])
 
-  useEffect(() => {
-    const el = consoleRef.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      ([entry]) => setConsoleVisible(entry.isIntersecting),
-      { threshold: 0.25 }
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setActiveStep(CONSOLE_STEPS.length)
-      setCompletedAll(true)
-      return
-    }
-    if (!consoleVisible) return
-
-    const delay = completedAll ? 3000 : 2200
-    const timer = setTimeout(() => {
-      if (completedAll) {
-        setCompletedAll(false)
-        setActiveStep(0)
-      } else if (activeStep >= CONSOLE_STEPS.length - 1) {
-        setCompletedAll(true)
-        setActiveStep(CONSOLE_STEPS.length)
-      } else {
-        setActiveStep((prev) => prev + 1)
-      }
-    }, delay)
-
-    return () => clearTimeout(timer)
-  }, [activeStep, completedAll, consoleVisible])
-
-  const currentOrbState: OrbState = completedAll
-    ? 'breathing'
-    : CONSOLE_STEPS[Math.min(activeStep, CONSOLE_STEPS.length - 1)].orbState
-  const currentStatusText = completedAll
-    ? 'Endpoint secured — ontology updated'
-    : CONSOLE_STEPS[Math.min(activeStep, CONSOLE_STEPS.length - 1)].statusText
-
   return (
     <section
       id="top"
       ref={heroSectionRef}
-      className="relative min-h-[100svh] flex items-center pt-28 pb-20 sm:pt-32 sm:pb-24 overflow-hidden isolate"
+      className="relative min-h-[94svh] flex items-center pt-24 pb-16 sm:pt-28 sm:pb-20 overflow-hidden isolate"
     >
       <canvas
         ref={fieldCanvasRef}
@@ -241,51 +160,35 @@ export default function HeroSection() {
         className="absolute inset-0 w-full h-full -z-20 pointer-events-none"
         style={{
           WebkitMaskImage:
-            'radial-gradient(ellipse 80% 70% at 62% 45%, #000 20%, transparent 78%)',
+            'radial-gradient(ellipse 85% 75% at 55% 45%, #000 20%, transparent 80%)',
           maskImage:
-            'radial-gradient(ellipse 80% 70% at 62% 45%, #000 20%, transparent 78%)',
+            'radial-gradient(ellipse 85% 75% at 55% 45%, #000 20%, transparent 80%)',
         }}
       />
 
-      <div
-        aria-hidden="true"
-        className="absolute -right-[14%] lg:-right-[3%] top-[46%] -translate-y-1/2 -z-10 opacity-35 lg:opacity-45 pointer-events-none"
-      >
-        <ThinkingOrb
-          state="searching"
-          size={64}
-          theme="dark"
-          color="#e8643a"
-          dots={2.2}
-          dotSize={1.8}
-          style={{ width: 480, height: 480 }}
-        />
-      </div>
-
-      <div className="max-w-[1180px] mx-auto px-5 sm:px-7 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-12 items-center">
+      <div className="max-w-[1220px] mx-auto px-5 sm:px-7 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.18fr_0.82fr] gap-8 lg:gap-10 items-center">
           <div>
-            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.08em] uppercase text-muted mb-7">
+            <div className="inline-flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.08em] uppercase text-muted mb-6">
               <span className="w-7 h-px bg-ember" />
               <span>Sagnik Saha · disavowed913 · Kolkata, India</span>
             </div>
 
-            <h1 className="font-medium text-[clamp(38px,5.1vw,72px)] leading-[1.03] tracking-[-0.035em] text-bone">
+            <h1 className="font-medium text-[clamp(38px,4.9vw,70px)] leading-[1.03] tracking-[-0.035em] text-bone">
               Offensive security &amp; autonomous agents,{' '}
               <em className="font-serif italic font-normal text-ember tracking-[-0.01em]">
                 grounded in ontology.
               </em>
             </h1>
 
-            <p className="mt-7 max-w-[580px] text-[18px] leading-[1.65] text-muted">
+            <p className="mt-6 max-w-[590px] text-[17.5px] leading-[1.65] text-muted">
               Cybersecurity researcher, AI systems engineer, and founder of{' '}
-              <strong className="text-bone font-medium">SoTaNik_AI</strong>. Architecting
-              local-first defense agents, causal memory ontologies, and adversarial tooling —
-              backed by a{' '}
+              <strong className="text-bone font-medium">SoTaNik_AI</strong>. Building local-first
+              defense agents, causal memory ontologies, and adversarial tooling — backed by a{' '}
               <strong className="text-bone font-medium">confirmed P1 disclosure to NASA</strong>.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 mt-9">
+            <div className="flex flex-wrap items-center gap-3 mt-8">
               <MetalFx
                 ref={primaryCtaRef}
                 preset="silver"
@@ -307,7 +210,7 @@ export default function HeroSection() {
               <a
                 ref={secondaryCtaRef}
                 href="#work"
-                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-[12px] font-medium text-[15px] border border-bone/[0.16] text-bone hover:border-bone/40 hover:bg-bone/[0.04] transition-colors"
+                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-[12px] font-medium text-[15px] frosted-subtle text-bone hover:border-bone/30 transition-colors"
               >
                 Explore systems
               </a>
@@ -316,33 +219,45 @@ export default function HeroSection() {
                 href="https://sotanikai.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[12px] font-medium text-[15px] border border-bone/[0.16] text-bone hover:border-bone/40 hover:bg-bone/[0.04] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[12px] font-medium text-[15px] frosted-subtle text-bone hover:border-bone/30 transition-colors"
               >
                 <span>SoTaNik_AI</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
 
-            <div className="flex flex-wrap gap-8 sm:gap-11 mt-14 pt-7 border-t border-bone/[0.08]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-6 border-t border-bone/[0.08]">
               <div>
-                <RollingNumber value="7" />
-                <span className="block mt-2 font-mono text-xs font-medium text-dim tracking-[0.06em] uppercase">
-                  Security &amp; AI systems
-                </span>
+                <div className="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-bone">
+                  7
+                </div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-dim mt-1">
+                  Core systems
+                </div>
               </div>
               <div>
-                <RollingNumber value="13" />
-                <span className="block mt-2 font-mono text-xs font-medium text-dim tracking-[0.06em] uppercase">
-                  Verified credentials
-                </span>
+                <div className="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-bone">
+                  13
+                </div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-dim mt-1">
+                  Credentials
+                </div>
               </div>
               <div>
-                <div className="font-sans font-medium text-[32px] sm:text-[40px] leading-none tracking-[-0.03em] text-ember">
+                <div className="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-ember">
                   P1
                 </div>
-                <span className="block mt-2 font-mono text-xs font-medium text-dim tracking-[0.06em] uppercase">
-                  NASA disclosure
-                </span>
+                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-dim mt-1">
+                  NASA finding
+                </div>
+              </div>
+              <div>
+                <div className="font-sans font-medium text-2xl sm:text-3xl tracking-tight text-bone">
+                  8.95
+                </div>
+                <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-dim mt-1">
+                  B.Tech CGPA
+                </div>
               </div>
             </div>
           </div>
@@ -351,87 +266,63 @@ export default function HeroSection() {
             size="md"
             colorVariant="sunset"
             theme="dark"
-            borderRadius={20}
-            strength={0.6}
-            duration={4.2}
+            borderRadius={22}
+            strength={0.55}
+            duration={4.5}
           >
-            <aside
-              ref={consoleRef}
-              aria-label="Chakravyu and AiBrain pipeline"
-              className="relative rounded-[20px] border border-bone/[0.16] bg-gradient-to-b from-surface-2/90 to-obsidian-elevated/95 backdrop-blur-lg shadow-[0_40px_90px_-30px_rgba(0,0,0,0.8)] overflow-hidden"
-            >
-              <div className="flex items-center gap-3.5 px-4 py-4 border-b border-bone/[0.08]">
+            <div className="frosted-panel rounded-[22px] p-6 sm:p-7">
+              <div className="flex items-center justify-between gap-4 pb-5 border-b border-bone/[0.08]">
+                <div className="flex items-center gap-3.5">
+                  <Image
+                    src="/logo.png"
+                    alt="SoTaNik_AI emblem"
+                    width={48}
+                    height={48}
+                    className="w-12 h-12 rounded-xl object-cover object-top border border-bone/20"
+                  />
+                  <div>
+                    <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-ember">
+                      Live Deployments
+                    </div>
+                    <div className="font-medium text-base text-bone">
+                      SoTaNik_AI Ecosystem
+                    </div>
+                  </div>
+                </div>
                 <ThinkingOrb
-                  state={currentOrbState}
+                  state="searching"
                   size={32}
                   theme="dark"
-                  color="#e8643a"
-                  aria-label="Pipeline orb indicator"
+                  color="#e07b39"
+                  aria-label="Active systems indicator"
                 />
-                <div className="flex-1 min-w-0">
-                  <b className="block font-medium text-[15px] tracking-tight text-bone">
-                    chakravyu-core
-                  </b>
-                  <small
-                    aria-live="polite"
-                    className="block font-mono text-xs font-medium text-ember min-h-[17px]"
+              </div>
+
+              <div className="divide-y divide-bone/[0.08] mt-2">
+                {LIVE_DEPLOYMENTS.map((site) => (
+                  <a
+                    key={site.name}
+                    href={site.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-start justify-between gap-4 py-4 first:pt-3 last:pb-1 hover:pl-1.5 transition-all"
                   >
-                    {currentStatusText}
-                  </small>
-                </div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-dim">
-                  Autonomous
-                </span>
-              </div>
-
-              <ol className="p-2.5 space-y-0.5">
-                {CONSOLE_STEPS.map((step, index) => {
-                  const isDone = completedAll || index < activeStep
-                  const isActive = !completedAll && index === activeStep
-                  return (
-                    <li
-                      key={step.title}
-                      className={`grid grid-cols-[22px_1fr] gap-3 px-2.5 py-2.5 rounded-xl transition-all duration-500 ${
-                        isActive
-                          ? 'opacity-100 bg-bone/[0.04]'
-                          : isDone
-                          ? 'opacity-80'
-                          : 'opacity-40'
-                      }`}
-                    >
-                      <span
-                        className={`w-[18px] h-[18px] mt-0.5 rounded-full border grid place-items-center transition-all duration-300 ${
-                          isDone
-                            ? 'bg-bone border-bone'
-                            : isActive
-                            ? 'border-ember bg-ember/15 step-ring-active'
-                            : 'border-bone/[0.16]'
-                        }`}
-                      >
-                        <Check
-                          className={`w-2.5 h-2.5 stroke-[2.6] text-[#15110e] transition-all duration-300 ${
-                            isDone ? 'opacity-100 scale-100' : 'opacity-0 scale-50'
-                          }`}
-                        />
-                      </span>
-                      <div>
-                        <h4 className="font-medium text-[14.5px] tracking-tight text-bone">
-                          {step.title}
-                        </h4>
-                        <p className="font-mono text-[12.5px] leading-snug text-muted mt-0.5">
-                          {step.detail}
-                        </p>
+                    <div>
+                      <div className="font-medium text-[15.5px] text-bone group-hover:text-ember transition-colors">
+                        {site.name}
                       </div>
-                    </li>
-                  )
-                })}
-              </ol>
-
-              <div className="flex justify-between gap-3 px-4 py-3 border-t border-bone/[0.08] font-mono text-[11.5px] text-dim">
-                <span>ontology + containment</span>
-                <span>no human in loop</span>
+                      <p className="text-[13px] text-muted mt-0.5 leading-snug">
+                        {site.subtitle}
+                      </p>
+                      <span className="inline-block font-mono text-[11.5px] text-dim mt-1.5 group-hover:text-bone transition-colors">
+                        {site.host}
+                      </span>
+                    </div>
+                    <ArrowUpRight className="w-4 h-4 text-dim group-hover:text-ember shrink-0 mt-1 transition-colors" />
+                  </a>
+                ))}
               </div>
-            </aside>
+            </div>
           </BorderBeam>
         </div>
       </div>
